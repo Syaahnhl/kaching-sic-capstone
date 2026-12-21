@@ -10,27 +10,30 @@
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --border: #e5e9f0;
-      --border-strong: #d1d9e6;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --text: #0f172a;
       --text-secondary: #475569;
       --muted: #64748b;
 
-      --sb-bg: #0b1120;
-      --sb-surface: #131c31;
-      --sb-border: rgba(148, 163, 184, 0.14);
-      --sb-text: #e2e8f0;
-      --sb-muted: #8b9bb4;
-      --sb-hover: rgba(255, 255, 255, 0.06);
-      --sb-active: #2563eb;
-      --sb-width: 272px;
+      --sb-bg: #ffffff;
+      --sb-surface: #f8fafc;
+      --sb-border: #e2e8f0;
+      --sb-text: #0f172a;
+      --sb-muted: #64748b;
+      --sb-hover: #f1f5f9;
+      --sb-active-bg: #eff6ff;
+      --sb-active-fg: #2563eb;
+      --sb-width: 268px;
       --sb-mini: 74px;
 
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --sky: #38bdf8;
       --emerald: #059669;
       --emerald-bg: #ecfdf5;
       --amber: #d97706;
@@ -41,7 +44,7 @@
       --radius: 14px;
       --radius-sm: 9px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(37, 99, 235, 0.07);
     }
 
     * { box-sizing: border-box; }
@@ -91,18 +94,18 @@
     .brand-logo {
       width: 36px; height: 36px; flex-shrink: 0;
       border-radius: 10px;
-      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
       display: grid; place-items: center;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
     .brand-text { min-width: 0; transition: opacity 0.15s; }
     .brand-title {
       font-size: 0.98rem; font-weight: 700; letter-spacing: -0.02em;
-      color: #fff; white-space: nowrap; display: flex; align-items: center; gap: 6px;
+      color: var(--text); white-space: nowrap; display: flex; align-items: center; gap: 6px;
     }
     .brand-pill {
       font-size: 0.62rem; font-weight: 700; padding: 1px 6px; border-radius: 999px;
-      background: rgba(59, 130, 246, 0.22); color: #93c5fd; letter-spacing: 0.03em;
+      background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); letter-spacing: 0.02em;
     }
     .brand-sub {
       font-size: 0.72rem; color: var(--sb-muted); white-space: nowrap;
@@ -111,10 +114,10 @@
     .collapse-btn {
       width: 28px; height: 28px; flex-shrink: 0;
       border-radius: 7px; border: 1px solid var(--sb-border);
-      background: rgba(255,255,255,0.04); color: var(--sb-muted);
+      background: #fff; color: var(--sb-muted);
       display: grid; place-items: center; cursor: pointer; transition: 0.15s;
     }
-    .collapse-btn:hover { background: var(--sb-hover); color: #fff; }
+    .collapse-btn:hover { background: var(--sb-hover); color: var(--primary); border-color: var(--primary-border); }
     .sidebar.collapsed .brand-text,
     .sidebar.collapsed .nav-section-label,
     .sidebar.collapsed .nav-label,
@@ -141,7 +144,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #64748b;
+      color: #94a3b8;
       padding: 10px 10px 4px;
       margin-top: 4px;
     }
@@ -156,7 +159,7 @@
       border-radius: 9px;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--sb-muted);
+      color: var(--text-secondary);
       font-family: inherit;
       font-size: 0.855rem;
       font-weight: 500;
@@ -166,12 +169,13 @@
       position: relative;
       white-space: nowrap;
     }
-    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 1.9; }
-    .nav-btn:hover { background: var(--sb-hover); color: #f1f5f9; }
+    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 1.9; color: #64748b; }
+    .nav-btn:hover { background: var(--sb-hover); color: var(--text); }
+    .nav-btn:hover svg { color: var(--primary); }
     .nav-btn.active {
-      background: linear-gradient(90deg, rgba(37,99,235,0.26) 0%, rgba(37,99,235,0.10) 100%);
-      border-color: rgba(59, 130, 246, 0.32);
-      color: #ffffff;
+      background: var(--sb-active-bg);
+      border-color: var(--primary-border);
+      color: var(--sb-active-fg);
       font-weight: 600;
     }
     .nav-btn.active::before {
@@ -179,16 +183,16 @@
       position: absolute;
       left: -12px; top: 8px; bottom: 8px;
       width: 3px; border-radius: 0 3px 3px 0;
-      background: #3b82f6;
+      background: var(--primary);
     }
-    .nav-btn.active svg { color: #60a5fa; }
+    .nav-btn.active svg { color: var(--primary); }
     .nav-label { flex: 1; overflow: hidden; text-overflow: ellipsis; }
     .nav-badge {
       font-size: 0.68rem; font-weight: 700; padding: 1px 7px; border-radius: 999px;
-      background: rgba(239, 68, 68, 0.22); color: #fca5a5;
+      background: var(--rose-bg); color: var(--rose); border: 1px solid #fecaca;
       font-variant-numeric: tabular-nums;
     }
-    .nav-badge.ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .nav-badge.ok { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
     .sidebar.collapsed .nav-btn { justify-content: center; padding: 10px 0; }
     .sidebar.collapsed .nav-btn.active::before { left: -12px; }
 
@@ -202,36 +206,36 @@
     }
     .sb-ctrl-head {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.72rem; font-weight: 600; color: #cbd5e1; margin-bottom: 8px;
+      font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px;
     }
-    .sb-ctrl-val { color: #60a5fa; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sb-ctrl-val { color: var(--primary); font-weight: 700; font-variant-numeric: tabular-nums; }
     .seg-group {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-      background: #0b1120; padding: 3px; border-radius: 8px;
+      background: #e2e8f0; padding: 3px; border-radius: 8px;
     }
     .seg-btn {
-      border: none; background: transparent; color: var(--sb-muted);
+      border: none; background: transparent; color: var(--text-secondary);
       font-family: inherit; font-size: 0.74rem; font-weight: 600;
       padding: 6px 0; border-radius: 6px; cursor: pointer; transition: 0.15s;
       font-variant-numeric: tabular-nums;
     }
-    .seg-btn:hover { color: #fff; }
-    .seg-btn.active { background: var(--primary); color: #fff; box-shadow: 0 1px 4px rgba(37,99,235,0.45); }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active { background: var(--primary); color: #fff; box-shadow: 0 1px 4px rgba(37,99,235,0.3); }
     .sb-ctrl-hint { font-size: 0.69rem; color: var(--sb-muted); margin-top: 7px; line-height: 1.35; }
 
     .sb-footer {
       padding: 12px 14px;
       border-top: 1px solid var(--sb-border);
       display: flex; align-items: center; gap: 10px;
-      background: rgba(0, 0, 0, 0.18);
+      background: #f8fafc;
     }
     .sb-status-dot {
       width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
-      background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+      background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
     }
     .sb-footer-text { font-size: 0.72rem; color: var(--sb-muted); line-height: 1.35; min-width: 0; }
-    .sb-footer-text strong { color: #e2e8f0; display: block; font-size: 0.75rem; }
-    .sb-footer-text a { color: #60a5fa; text-decoration: none; }
+    .sb-footer-text strong { color: var(--text); display: block; font-size: 0.75rem; }
+    .sb-footer-text a { color: var(--primary); text-decoration: none; font-weight: 500; }
     .sb-footer-text a:hover { text-decoration: underline; }
     .sidebar.collapsed .sb-footer { justify-content: center; padding: 14px 0; }
 
@@ -585,6 +589,12 @@
           </div>
         </div>
         <div class="card">
+          <div class="card-head" style="margin-bottom:14px;">
+            <div>
+              <h3 id="menu-chart-title">Historis &amp; Proyeksi Menu</h3>
+              <div class="card-sub">Aktual 30 hari &amp; proyeksi 3 hari ke depan dengan selang kepercayaan 80%</div>
+            </div>
+          </div>
           <div class="controls">
             <div class="ctrl">
               <label for="catFilter">Filter Kategori</label>
@@ -952,12 +962,12 @@
       Plotly.newPlot("chart-rec", [
         { type: "bar", name: "Stok Saat Ini", x: filtered.map(r => r.name), y: filtered.map(r => r.current_stock), marker: { color: "#10b981" } },
         { type: "bar", name: "Reorder Point (ROP)", x: filtered.map(r => r.name), y: filtered.map(r => r.rop), marker: { color: "#f59e0b" } },
-        { type: "bar", name: "Kebutuhan 3H + SS", x: filtered.map(r => r.name), y: filtered.map(r => Number((r.demand_3d + r.safety_stock).toFixed(2))), marker: { color: "#1e3a8a" } },
+        { type: "bar", name: "Kebutuhan 3H + SS", x: filtered.map(r => r.name), y: filtered.map(r => Number((r.demand_3d + r.safety_stock).toFixed(2))), marker: { color: "#2563eb" } },
       ], {
         font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
-        barmode: "group", margin: { l: 45, r: 10, t: 15, b: 92 },
+        barmode: "group", margin: { l: 48, r: 12, t: 44, b: 96 },
         xaxis: { tickangle: -24, gridcolor: "#f1f5f9" }, yaxis: { title: "Kuantitas", gridcolor: "#e2e8f0" },
-        legend: { orientation: "h", y: 1.13 }
+        legend: { orientation: "h", x: 0, xanchor: "left", y: 1.03, yanchor: "bottom" }
       }, PLOT_CFG);
 
       document.getElementById("rec-table").innerHTML = `
@@ -1016,21 +1026,21 @@
       const mid = document.getElementById("menuFilter").value;
       const m = DATA.menus[mid];
       if (!m) return;
+      document.getElementById("menu-chart-title").textContent = `${m.name} (${m.category})`;
       Plotly.newPlot("chart-menu", [
-        { type: "scatter", mode: "lines+markers", name: "Aktual (30 Hari)", x: m.hist_dates, y: m.hist_qty, line: { color: "#1e3a8a", width: 2.3 }, marker: { size: 5 } },
-        { type: "scatter", mode: "lines+markers", name: "Prediksi (H=3)", x: m.fc_dates, y: m.fc_qty, line: { color: "#0ea5e9", width: 2.5, dash: "dash" }, marker: { size: 6 } },
+        { type: "scatter", mode: "lines+markers", name: "Aktual (30 Hari)", x: m.hist_dates, y: m.hist_qty, line: { color: "#2563eb", width: 2.3 }, marker: { size: 5 } },
+        { type: "scatter", mode: "lines+markers", name: "Prediksi (H=3)", x: m.fc_dates, y: m.fc_qty, line: { color: "#38bdf8", width: 2.5, dash: "dash" }, marker: { size: 6 } },
         {
-          type: "scatter", fill: "toself", fillcolor: "rgba(14,165,233,0.16)",
+          type: "scatter", fill: "toself", fillcolor: "rgba(56,189,248,0.18)",
           line: { color: "rgba(0,0,0,0)" }, name: "Selang 80%",
           x: [...m.fc_dates, ...[...m.fc_dates].reverse()],
           y: [...m.fc_upper, ...[...m.fc_lower].reverse()]
         }
       ], {
         font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
-        margin: { l: 45, r: 10, t: 30, b: 40 },
-        title: { text: `${m.name}`, font: { size: 14, color: "#0f172a" }, x: 0 },
+        margin: { l: 48, r: 12, t: 44, b: 42 },
         xaxis: { gridcolor: "#f1f5f9" }, yaxis: { title: "Porsi / Hari", gridcolor: "#e2e8f0" },
-        legend: { orientation: "h", y: 1.12 }
+        legend: { orientation: "h", x: 0, xanchor: "left", y: 1.03, yanchor: "bottom" }
       }, PLOT_CFG);
 
       const rows = Object.entries(DATA.menus)
@@ -1051,27 +1061,27 @@
 
     function initStaticCharts() {
       Plotly.newPlot("chart-trend", [
-        { type: "scatter", mode: "lines+markers", name: "Aktual", x: DATA.hist_daily.dates, y: DATA.hist_daily.qty, line: { color: "#1e3a8a", width: 2.4 }, marker: { size: 5 } },
-        { type: "scatter", mode: "lines+markers", name: `Prediksi (${DATA.exp.selected_model})`, x: DATA.fc_daily.dates, y: DATA.fc_daily.qty, line: { color: "#0ea5e9", width: 2.5, dash: "dash" }, marker: { size: 6 } },
+        { type: "scatter", mode: "lines+markers", name: "Aktual", x: DATA.hist_daily.dates, y: DATA.hist_daily.qty, line: { color: "#2563eb", width: 2.4 }, marker: { size: 5 } },
+        { type: "scatter", mode: "lines+markers", name: `Prediksi (${DATA.exp.selected_model})`, x: DATA.fc_daily.dates, y: DATA.fc_daily.qty, line: { color: "#38bdf8", width: 2.5, dash: "dash" }, marker: { size: 6 } },
         {
-          type: "scatter", fill: "toself", fillcolor: "rgba(14,165,233,0.16)",
+          type: "scatter", fill: "toself", fillcolor: "rgba(56,189,248,0.18)",
           line: { color: "rgba(0,0,0,0)" }, name: "Selang 80%",
           x: [...DATA.fc_daily.dates, ...[...DATA.fc_daily.dates].reverse()],
           y: [...DATA.fc_daily.upper, ...[...DATA.fc_daily.lower].reverse()]
         }
       ], {
         font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
-        margin: { l: 48, r: 10, t: 10, b: 40 },
+        margin: { l: 50, r: 12, t: 44, b: 42 },
         xaxis: { gridcolor: "#f1f5f9" }, yaxis: { title: "Total Porsi / Hari", gridcolor: "#e2e8f0" },
-        legend: { orientation: "h", y: 1.14 }
+        legend: { orientation: "h", x: 0, xanchor: "left", y: 1.03, yanchor: "bottom" }
       }, PLOT_CFG);
 
       Plotly.newPlot("chart-dow", [{
-        type: "bar", x: DATA.dow.labels, y: DATA.dow.avg_qty, text: DATA.dow.avg_qty, textposition: "outside",
+        type: "bar", x: DATA.dow.labels, y: DATA.dow.avg_qty, text: DATA.dow.avg_qty, textposition: "outside", cliponaxis: false,
         marker: { color: DATA.dow.dow_idx.map(d => d >= 4 ? "#2563eb" : "#bfdbfe"), line: { width: 0 } }
       }], {
         font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
-        margin: { l: 45, r: 10, t: 20, b: 35 },
+        margin: { l: 48, r: 12, t: 32, b: 38 },
         xaxis: { gridcolor: "transparent" }, yaxis: { title: "Rata-rata Porsi / Hari", gridcolor: "#e2e8f0" }
       }, PLOT_CFG);
 
@@ -1107,15 +1117,15 @@
       `;
 
       Plotly.newPlot("chart-models", [
-        { type: "bar", name: "MAPE Blind7 (%)", x: models.map(m => m.model_name), y: models.map(m => m.mape_blind7), marker: { color: "#0ea5e9" } },
-        { type: "bar", name: "WAPE Blind7 (%)", x: models.map(m => m.model_name), y: models.map(m => m.wape_blind7), marker: { color: "#1e3a8a" } },
+        { type: "bar", name: "MAPE Blind7 (%)", x: models.map(m => m.model_name), y: models.map(m => m.mape_blind7), marker: { color: "#38bdf8" } },
+        { type: "bar", name: "WAPE Blind7 (%)", x: models.map(m => m.model_name), y: models.map(m => m.wape_blind7), marker: { color: "#2563eb" } },
       ], {
         font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
-        barmode: "group", margin: { l: 40, r: 10, t: 15, b: 64 },
+        barmode: "group", margin: { l: 44, r: 12, t: 44, b: 68 },
         yaxis: { gridcolor: "#e2e8f0" },
-        shapes: [{ type: "line", x0: -0.5, x1: models.length - 0.5, y0: 15, y1: 15, line: { color: "#dc2626", dash: "dash", width: 1.8 } }],
-        annotations: [{ x: models.length - 1, y: 15, text: "KPI ≤15%", showarrow: false, yshift: 10, font: { color: "#dc2626", size: 11 } }],
-        legend: { orientation: "h", y: 1.14 }
+        shapes: [{ type: "line", x0: 0, x1: 1, xref: "paper", y0: 15, y1: 15, line: { color: "#dc2626", dash: "dash", width: 1.8 } }],
+        annotations: [{ x: 1, xref: "paper", xanchor: "right", y: 15, text: "Target KPI ≤15%", showarrow: false, yshift: 10, font: { color: "#dc2626", size: 11 } }],
+        legend: { orientation: "h", x: 0, xanchor: "left", y: 1.03, yanchor: "bottom" }
       }, PLOT_CFG);
 
       document.getElementById("fi-title").textContent = `Feature Importance (${DATA.exp.selected_model})`;
@@ -1123,23 +1133,23 @@
       Plotly.newPlot("chart-fi", [{
         type: "bar", orientation: "h",
         x: fiRev.map(f => f.norm_importance), y: fiRev.map(f => f.feature),
-        text: fiRev.map(f => f.norm_importance.toFixed(1) + "%"), textposition: "outside",
+        text: fiRev.map(f => f.norm_importance.toFixed(1) + "%"), textposition: "outside", cliponaxis: false,
         marker: { color: "#2563eb" }
       }], {
         font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
-        margin: { l: 120, r: 36, t: 10, b: 35 },
+        margin: { l: 124, r: 46, t: 16, b: 38 },
         xaxis: { title: "Kontribusi Relatif (%)", gridcolor: "#e2e8f0" }
       }, PLOT_CFG);
 
       document.getElementById("blind-title").textContent = `Prediksi vs Aktual Blind Test 7 Hari — ${DATA.exp.selected_model}`;
       Plotly.newPlot("chart-blind", [
-        { type: "scatter", mode: "lines+markers", name: "Aktual", x: DATA.blind_daily.dates, y: DATA.blind_daily.act, line: { color: "#1e3a8a", width: 2.5 } },
-        { type: "scatter", mode: "lines+markers", name: "Prediksi", x: DATA.blind_daily.dates, y: DATA.blind_daily.pred, line: { color: "#0ea5e9", width: 2.5, dash: "dash" } },
+        { type: "scatter", mode: "lines+markers", name: "Aktual", x: DATA.blind_daily.dates, y: DATA.blind_daily.act, line: { color: "#2563eb", width: 2.5 } },
+        { type: "scatter", mode: "lines+markers", name: "Prediksi", x: DATA.blind_daily.dates, y: DATA.blind_daily.pred, line: { color: "#38bdf8", width: 2.5, dash: "dash" } },
       ], {
         font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
-        margin: { l: 48, r: 10, t: 15, b: 35 },
+        margin: { l: 50, r: 12, t: 44, b: 38 },
         xaxis: { gridcolor: "#f1f5f9" }, yaxis: { title: "Total Porsi / Hari", gridcolor: "#e2e8f0" },
-        legend: { orientation: "h", y: 1.12 }
+        legend: { orientation: "h", x: 0, xanchor: "left", y: 1.03, yanchor: "bottom" }
       }, PLOT_CFG);
 
       document.getElementById("error-table").innerHTML = `
@@ -1156,10 +1166,10 @@
 
       Plotly.newPlot("chart-hour", [{
         type: "bar", x: DATA.hourly.hours.map(h => h + ":00"), y: DATA.hourly.counts,
-        text: DATA.hourly.counts, textposition: "outside", marker: { color: "#2563eb" }
+        text: DATA.hourly.counts, textposition: "outside", cliponaxis: false, marker: { color: "#2563eb" }
       }], {
         font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
-        margin: { l: 45, r: 10, t: 20, b: 40 }, yaxis: { title: "Transaksi", gridcolor: "#e2e8f0" }
+        margin: { l: 48, r: 12, t: 32, b: 42 }, yaxis: { title: "Transaksi", gridcolor: "#e2e8f0" }
       }, PLOT_CFG);
 
       Plotly.newPlot("chart-pay", [{
