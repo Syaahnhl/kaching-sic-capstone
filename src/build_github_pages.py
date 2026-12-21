@@ -215,286 +215,789 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kaching SIC — Demand Forecast & Smart Restock Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --border: #e5e9f0;
+      --border-strong: #d1d9e6;
       --text: #0f172a;
+      --text-secondary: #475569;
       --muted: #64748b;
-      --primary: #1e3a8a;
-      --accent: #0ea5e9;
-      --urgent-bg: #fee2e2; --urgent-fg: #991b1b;
-      --watch-bg: #fef3c7;  --watch-fg: #92400e;
-      --safe-bg: #dcfce7;   --safe-fg: #166534;
+
+      --sb-bg: #0b1120;
+      --sb-surface: #131c31;
+      --sb-border: rgba(148, 163, 184, 0.14);
+      --sb-text: #e2e8f0;
+      --sb-muted: #8b9bb4;
+      --sb-hover: rgba(255, 255, 255, 0.06);
+      --sb-active: #2563eb;
+      --sb-width: 272px;
+      --sb-mini: 74px;
+
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
+
     * { box-sizing: border-box; }
+    html, body { height: 100%; }
     body {
-      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); display: flex; min-height: 100vh;
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      -webkit-font-smoothing: antialiased;
     }
-    aside {
-      width: 265px; background: #0f172a; color: #f8fafc; padding: 20px 16px;
-      display: flex; flex-direction: column; gap: 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+
+    /* ── SIDEBAR ───────────────────────────────────────────── */
+    .sidebar {
+      width: var(--sb-width);
+      background: var(--sb-bg);
+      color: var(--sb-text);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 50;
+      border-right: 1px solid var(--sb-border);
+      transition: width 0.22s cubic-bezier(.4,0,.2,1), transform 0.22s cubic-bezier(.4,0,.2,1);
+      overflow: hidden;
     }
-    aside h1 { font-size: 1.25rem; margin: 0; letter-spacing: -0.02em; }
-    aside .sub { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; line-height: 1.35; }
+    .sidebar.collapsed { width: var(--sb-mini); }
+
+    .sb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid var(--sb-border);
+      min-height: 72px;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-logo {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      display: grid; place-items: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+    .brand-text { min-width: 0; transition: opacity 0.15s; }
+    .brand-title {
+      font-size: 0.98rem; font-weight: 700; letter-spacing: -0.02em;
+      color: #fff; white-space: nowrap; display: flex; align-items: center; gap: 6px;
+    }
+    .brand-pill {
+      font-size: 0.62rem; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22); color: #93c5fd; letter-spacing: 0.03em;
+    }
+    .brand-sub {
+      font-size: 0.72rem; color: var(--sb-muted); white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
+    }
+    .collapse-btn {
+      width: 28px; height: 28px; flex-shrink: 0;
+      border-radius: 7px; border: 1px solid var(--sb-border);
+      background: rgba(255,255,255,0.04); color: var(--sb-muted);
+      display: grid; place-items: center; cursor: pointer; transition: 0.15s;
+    }
+    .collapse-btn:hover { background: var(--sb-hover); color: #fff; }
+    .sidebar.collapsed .brand-text,
+    .sidebar.collapsed .nav-section-label,
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .nav-badge,
+    .sidebar.collapsed .sb-controls,
+    .sidebar.collapsed .sb-footer-text { display: none; }
+    .sidebar.collapsed .sb-head { justify-content: center; padding: 18px 8px 14px; }
+    .sidebar.collapsed .collapse-btn { display: none; }
+    .sidebar.collapsed .brand { cursor: pointer; }
+
+    .sb-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sb-nav::-webkit-scrollbar { width: 4px; }
+    .sb-nav::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.2); border-radius: 99px; }
+
+    .nav-section-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      padding: 10px 10px 4px;
+      margin-top: 4px;
+    }
+    .nav-section-label:first-child { margin-top: 0; padding-top: 2px; }
+
     .nav-btn {
-      width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
-      color: #cbd5e1; padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; transition: 0.15s;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--sb-muted);
+      font-family: inherit;
+      font-size: 0.855rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+      position: relative;
+      white-space: nowrap;
     }
-    .nav-btn:hover { background: #1e293b; color: #fff; }
-    .nav-btn.active { background: #1d4ed8; color: #fff; font-weight: 600; }
-    .side-box { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px; font-size: 0.8rem; }
-    .side-box label { display: block; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
-    .side-box select { width: 100%; padding: 7px 8px; border-radius: 6px; border: none; font-size: 0.82rem; }
-    .side-note { font-size: 0.74rem; color: #94a3b8; line-height: 1.4; margin-top: auto; border-top: 1px solid #334155; padding-top: 10px; }
-    main { flex: 1; padding: 24px 28px; max-width: 1280px; width: 100%; overflow-x: hidden; }
-    .header h2 { margin: 0 0 4px; font-size: 1.55rem; }
-    .header p { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-    .kpi .label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-    .kpi .value { font-size: 1.45rem; font-weight: 700; margin: 4px 0; color: var(--text); }
-    .kpi .delta { font-size: 0.78rem; color: #166534; font-weight: 600; }
-    .kpi .delta.warn { color: #b91c1c; }
-    .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 18px; }
-    .grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-    .card h3 { margin: 0 0 10px; font-size: 1.02rem; }
-    .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; align-items: end; }
-    .ctrl label { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-    .ctrl select, .ctrl input { padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 0.86rem; background: #fff; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: #f1f5f9; font-weight: 600; position: sticky; top: 0; }
-    .table-wrap { overflow-x: auto; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.73rem; white-space: nowrap; }
-    .MENDESAK { background: var(--urgent-bg); color: var(--urgent-fg); }
-    .PANTAU { background: var(--watch-bg); color: var(--watch-fg); }
-    .AMAN { background: var(--safe-bg); color: var(--safe-fg); }
-    .btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 600; font-size: 0.84rem; cursor: pointer; text-decoration: none; margin-right: 8px; }
-    .btn.green { background: #16a34a; }
-    .page { display: none; }
+    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 1.9; }
+    .nav-btn:hover { background: var(--sb-hover); color: #f1f5f9; }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(37,99,235,0.26) 0%, rgba(37,99,235,0.10) 100%);
+      border-color: rgba(59, 130, 246, 0.32);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      left: -12px; top: 8px; bottom: 8px;
+      width: 3px; border-radius: 0 3px 3px 0;
+      background: #3b82f6;
+    }
+    .nav-btn.active svg { color: #60a5fa; }
+    .nav-label { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+    .nav-badge {
+      font-size: 0.68rem; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.22); color: #fca5a5;
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-badge.ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .sidebar.collapsed .nav-btn { justify-content: center; padding: 10px 0; }
+    .sidebar.collapsed .nav-btn.active::before { left: -12px; }
+
+    /* Sidebar SPK Segmented Control */
+    .sb-controls {
+      margin: 0 12px 12px;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--sb-surface);
+      border: 1px solid var(--sb-border);
+    }
+    .sb-ctrl-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem; font-weight: 600; color: #cbd5e1; margin-bottom: 8px;
+    }
+    .sb-ctrl-val { color: #60a5fa; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .seg-group {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      background: #0b1120; padding: 3px; border-radius: 8px;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--sb-muted);
+      font-family: inherit; font-size: 0.74rem; font-weight: 600;
+      padding: 6px 0; border-radius: 6px; cursor: pointer; transition: 0.15s;
+      font-variant-numeric: tabular-nums;
+    }
+    .seg-btn:hover { color: #fff; }
+    .seg-btn.active { background: var(--primary); color: #fff; box-shadow: 0 1px 4px rgba(37,99,235,0.45); }
+    .sb-ctrl-hint { font-size: 0.69rem; color: var(--sb-muted); margin-top: 7px; line-height: 1.35; }
+
+    .sb-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--sb-border);
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(0, 0, 0, 0.18);
+    }
+    .sb-status-dot {
+      width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
+      background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+    .sb-footer-text { font-size: 0.72rem; color: var(--sb-muted); line-height: 1.35; min-width: 0; }
+    .sb-footer-text strong { color: #e2e8f0; display: block; font-size: 0.75rem; }
+    .sb-footer-text a { color: #60a5fa; text-decoration: none; }
+    .sb-footer-text a:hover { text-decoration: underline; }
+    .sidebar.collapsed .sb-footer { justify-content: center; padding: 14px 0; }
+
+    /* Expand handle shown only when collapsed on desktop */
+    .expand-fab {
+      display: none;
+      position: fixed; left: calc(var(--sb-mini) - 12px); top: 58px; z-index: 60;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--primary); color: #fff; border: 2px solid var(--bg);
+      align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: var(--shadow-md);
+    }
+    .sidebar.collapsed + .expand-fab { display: flex; }
+
+    /* Mobile backdrop */
+    .backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(2px); z-index: 40;
+    }
+    .backdrop.show { display: block; }
+
+    /* ── MAIN WORKSPACE ────────────────────────────────────── */
+    .workspace {
+      flex: 1;
+      margin-left: var(--sb-width);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      transition: margin-left 0.22s cubic-bezier(.4,0,.2,1);
+    }
+    .sidebar.collapsed ~ .workspace { margin-left: var(--sb-mini); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .menu-toggle {
+      display: none; width: 34px; height: 34px; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .breadcrumb {
+      font-size: 0.84rem; color: var(--muted); white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .breadcrumb strong { color: var(--text); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 600; white-space: nowrap;
+      border: 1px solid var(--border); background: #fff; color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .chip.live { background: var(--emerald-bg); border-color: #a7f3d0; color: #047857; }
+    .chip.live .dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+    .chip.demo { background: var(--amber-bg); border-color: #fde68a; color: #b45309; }
+
+    main {
+      padding: 24px 28px 40px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .page { display: none; animation: fadeIn 0.18s ease; }
     .page.active { display: block; }
-    .whatif-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; margin-top: 10px; }
-    .whatif-item label { font-size: 0.75rem; color: var(--muted); display: block; margin-bottom: 2px; }
-    .whatif-item input { width: 100%; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.84rem; }
-    .small { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
-    @media (max-width: 900px) {
-      body { flex-direction: column; }
-      aside { width: 100%; height: auto; position: static; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-head { margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .page-head h2 { margin: 0 0 4px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; }
+    .page-head p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+    /* KPI CARDS */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 18px;
+      box-shadow: var(--shadow-sm); transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .kpi:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .kpi .label { font-size: 0.77rem; color: var(--muted); font-weight: 600; }
+    .kpi-icon {
+      width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .kpi-icon.green { background: var(--emerald-bg); color: var(--emerald); }
+    .kpi-icon.amber { background: var(--amber-bg); color: var(--amber); }
+    .kpi-icon.red { background: var(--rose-bg); color: var(--rose); }
+    .kpi-icon svg { width: 16px; height: 16px; }
+    .kpi .value { font-size: 1.48rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+    .kpi .delta {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.73rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: var(--emerald-bg); color: #047857;
+    }
+    .kpi .delta.warn { background: var(--rose-bg); color: #b91c1c; }
+    .kpi .delta.neutral { background: #f1f5f9; color: var(--text-secondary); }
+
+    /* CARDS & GRIDS */
+    .grid-2 { display: grid; grid-template-columns: 1.38fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; gap: 12px; flex-wrap: wrap;
+    }
+    .card h3 { margin: 0; font-size: 0.96rem; font-weight: 700; letter-spacing: -0.01em; }
+    .card-sub { font-size: 0.77rem; color: var(--muted); }
+
+    /* CONTROLS */
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; align-items: flex-end; }
+    .ctrl label { display: block; font-size: 0.73rem; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
+    .ctrl select, .ctrl input {
+      padding: 8px 11px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 0.84rem; background: #fff; color: var(--text); outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .ctrl select:focus, .ctrl input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+    /* TABLES */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th {
+      background: #f8fafc; font-weight: 600; color: var(--text-secondary);
+      font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em;
+      white-space: nowrap; position: sticky; top: 0;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+    .num { text-align: right; white-space: nowrap; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 0.71rem; white-space: nowrap;
+    }
+    .MENDESAK { background: var(--rose-bg); color: #b91c1c; border: 1px solid #fecaca; }
+    .PANTAU { background: var(--amber-bg); color: #b45309; border: 1px solid #fde68a; }
+    .AMAN { background: var(--emerald-bg); color: #047857; border: 1px solid #a7f3d0; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--primary); color: #fff; border: none;
+      padding: 9px 15px; border-radius: var(--radius-sm);
+      font-family: inherit; font-weight: 600; font-size: 0.83rem;
+      cursor: pointer; text-decoration: none; transition: background 0.15s, transform 0.1s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:active { transform: translateY(1px); }
+    .btn.green { background: #059669; }
+    .btn.green:hover { background: #047857; }
+    .btn.ghost { background: #fff; color: var(--text); border: 1px solid var(--border-strong); }
+    .btn.ghost:hover { background: #f8fafc; }
+    .btn svg { width: 15px; height: 15px; }
+
+    /* WHAT-IF PANEL */
+    details.whatif summary {
+      cursor: pointer; font-weight: 600; font-size: 0.88rem; color: var(--primary);
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
+    }
+    details.whatif summary::-webkit-details-marker { display: none; }
+    .whatif-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; margin-top: 12px; }
+    .whatif-item label { font-size: 0.74rem; color: var(--text-secondary); font-weight: 500; display: block; margin-bottom: 4px; }
+    .whatif-item input {
+      width: 100%; padding: 6px 9px; border: 1px solid var(--border-strong);
+      border-radius: 7px; font-family: inherit; font-size: 0.83rem; font-variant-numeric: tabular-nums;
+    }
+    .small { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
       .grid-2, .grid-eq { grid-template-columns: 1fr; }
-      main { padding: 16px; }
+    }
+    @media (max-width: 820px) {
+      .sidebar { transform: translateX(-100%); width: var(--sb-width) !important; }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+      .expand-fab, .collapse-btn { display: none !important; }
+      .workspace { margin-left: 0 !important; }
+      .menu-toggle { display: inline-flex; }
+      .topbar { padding: 0 16px; }
+      main { padding: 16px 16px 32px; }
+      .chip.demo { display: none; }
     }
   </style>
 </head>
 <body>
-  <aside>
-    <div>
-      <h1>Kaching SIC</h1>
-      <div class="sub">Prototipe Sistem Informasi Cerdas<br>Restoran Bukit Padangan, Pati</div>
-    </div>
-    <button class="nav-btn active" onclick="showPage('p1', this)">1. Ringkasan Eksekutif</button>
-    <button class="nav-btn" onclick="showPage('p2', this)">2. Prediksi per Menu (H=3)</button>
-    <button class="nav-btn" onclick="showPage('p3', this)">3. Rekomendasi Belanja (SPK)</button>
-    <button class="nav-btn" onclick="showPage('p4', this)">4. Evaluasi Model & Eksperimen</button>
-    <button class="nav-btn" onclick="showPage('p5', this)">5. Kualitas Data & ETL Audit</button>
-    <button class="nav-btn" onclick="showPage('p6', this)">6. Tentang & Batasan Sistem</button>
+  <!-- MOBILE BACKDROP -->
+  <div class="backdrop" id="backdrop" onclick="closeMobileNav()"></div>
 
-    <div class="side-box">
-      <label for="serviceLevel">Target Service Level (SPK)</label>
-      <select id="serviceLevel" onchange="recomputeAll()">
-        <option value="1.28">90% (z = 1,28) — Hemat Stok</option>
-        <option value="1.65" selected>95% (z = 1,65) — Seimbang</option>
-        <option value="2.05">98% (z = 2,05) — Anti-Stockout</option>
-      </select>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <div class="brand" onclick="if(document.getElementById('sidebar').classList.contains('collapsed')) toggleCollapse();" title="Kaching SIC">
+        <div class="brand-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Kaching SIC <span class="brand-pill">v1.0</span></div>
+          <div class="brand-sub">Restoran Bukit Padangan</div>
+        </div>
+      </div>
+      <button class="collapse-btn" onclick="toggleCollapse()" title="Ciutkan sidebar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+      </button>
     </div>
 
-    <div class="side-note">
-      <strong>Transparansi:</strong> Output dihitung dari pipeline Python nyata (<code>E3_LightGBM</code>, <code>E4_CatBoost</code>, <code>E2_GLMPoisson</code>, SQLite 10 tabel) memakai <strong>dataset sampel simulasi</strong> teranonimisasi — terpisah penuh dari produksi Kaching POS.
+    <nav class="sb-nav">
+      <div class="nav-section-label">Overview</div>
+      <button class="nav-btn active" data-page="p1" data-title="Ringkasan Eksekutif" onclick="showPage('p1', this)" title="Ringkasan Eksekutif">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span class="nav-label">Ringkasan Eksekutif</span>
+      </button>
+
+      <div class="nav-section-label">Analitik &amp; SPK</div>
+      <button class="nav-btn" data-page="p2" data-title="Prediksi per Menu (H=3)" onclick="showPage('p2', this)" title="Prediksi per Menu (H=3)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span class="nav-label">Prediksi per Menu</span>
+        <span class="nav-badge ok">H=3</span>
+      </button>
+      <button class="nav-btn" data-page="p3" data-title="Rekomendasi Belanja (SPK)" onclick="showPage('p3', this)" title="Rekomendasi Belanja (SPK)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="nav-label">Rekomendasi Belanja</span>
+        <span class="nav-badge" id="nav-urgent-badge">0</span>
+      </button>
+      <button class="nav-btn" data-page="p4" data-title="Evaluasi Model & Eksperimen" onclick="showPage('p4', this)" title="Evaluasi Model & Eksperimen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        <span class="nav-label">Evaluasi Model</span>
+      </button>
+
+      <div class="nav-section-label">Sistem &amp; Data</div>
+      <button class="nav-btn" data-page="p5" data-title="Kualitas Data & ETL Audit" onclick="showPage('p5', this)" title="Kualitas Data & ETL Audit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span class="nav-label">Kualitas Data &amp; ETL</span>
+      </button>
+      <button class="nav-btn" data-page="p6" data-title="Tentang & Batasan Sistem" onclick="showPage('p6', this)" title="Tentang & Batasan Sistem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span class="nav-label">Tentang &amp; Batasan</span>
+      </button>
+    </nav>
+
+    <div class="sb-controls">
+      <div class="sb-ctrl-head">
+        <span>Target Service Level</span>
+        <span class="sb-ctrl-val" id="sb-z-label">95% (z=1.65)</span>
+      </div>
+      <div class="seg-group">
+        <button class="seg-btn" data-z="1.28" onclick="setServiceLevel(1.28, this)">90%</button>
+        <button class="seg-btn active" data-z="1.65" onclick="setServiceLevel(1.65, this)">95%</button>
+        <button class="seg-btn" data-z="2.05" onclick="setServiceLevel(2.05, this)">98%</button>
+      </div>
+      <div class="sb-ctrl-hint" id="sb-z-hint">Seimbang antara efisiensi stok &amp; pencegahan stockout.</div>
+    </div>
+
+    <div class="sb-footer">
+      <span class="sb-status-dot" title="Pipeline aktif"></span>
+      <div class="sb-footer-text">
+        <strong id="sb-model-name">Model Aktif</strong>
+        Data sampel simulasi &bull; <a href="https://github.com/Syaahnhl/kaching-sic-capstone" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </aside>
 
-  <main>
-    <!-- PAGE 1 -->
-    <section id="p1" class="page active">
-      <div class="header">
-        <h2>Ringkasan Eksekutif — Peramalan & Pengadaan Cerdas</h2>
-        <p id="p1-sub"></p>
-      </div>
-      <div class="kpi-grid" id="p1-kpis"></div>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Tren Penjualan Harian & Proyeksi 3 Hari ke Depan</h3>
-          <div id="chart-trend" style="height:330px;"></div>
-        </div>
-        <div class="card">
-          <h3>Efek Hari Operasional (Day-of-Week)</h3>
-          <div id="chart-dow" style="height:330px;"></div>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Dampak Kebijakan SPK — Simulasi Blind Test 7 Hari (E7)</h3>
-        <div class="kpi-grid" id="p1-e7"></div>
-        <p class="small">Proksi waste menghitung sisa stok harian bahan mudah busuk (shelf life ≤ 5 hari) × 35% biaya satuan. Ini merupakan simulasi keputusan berbasis data historis, bukan pencatatan limbah dapur aktual.</p>
-      </div>
-    </section>
+  <button class="expand-fab" onclick="toggleCollapse()" title="Perluas sidebar">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 18 6-6-6-6"/>
+    </svg>
+  </button>
 
-    <!-- PAGE 2 -->
-    <section id="p2" class="page">
-      <div class="header">
-        <h2>Prediksi Permintaan per Menu (Horizon H = 3 Hari)</h2>
-        <p>Dihasilkan secara rekursif oleh model terpilih dengan selang prediksi 80%.</p>
+  <!-- WORKSPACE -->
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="openMobileNav()" aria-label="Buka menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="breadcrumb">Kaching SIC &nbsp;/&nbsp; <strong id="top-crumb">Ringkasan Eksekutif</strong></div>
       </div>
-      <div class="card">
-        <div class="controls">
-          <div class="ctrl">
-            <label for="catFilter">Filter Kategori</label>
-            <select id="catFilter" onchange="populateMenuOptions(); renderMenuPage();"></select>
-          </div>
-          <div class="ctrl">
-            <label for="menuFilter">Pilih Menu</label>
-            <select id="menuFilter" onchange="renderMenuPage();"></select>
-          </div>
-        </div>
-        <div id="chart-menu" style="height:360px;"></div>
+      <div class="topbar-right">
+        <span class="chip demo">Data Sampel Simulasi</span>
+        <span class="chip live"><span class="dot"></span><span id="top-model-chip">Model Aktif</span></span>
       </div>
-      <div class="card">
-        <h3>Tabel Proyeksi Semua Menu</h3>
-        <div class="table-wrap" id="menu-table"></div>
-      </div>
-    </section>
+    </header>
 
-    <!-- PAGE 3 -->
-    <section id="p3" class="page">
-      <div class="header">
-        <h2>Rekomendasi Pengadaan Bahan Baku (Decision Engine)</h2>
-        <p>Konversi prediksi menu H=3 ke kebutuhan bahan melalui Bill of Materials (BOM), Safety Stock (<code>z × σ × √LT</code>), Reorder Point, dan pembulatan pack size supplier.</p>
-      </div>
-      <div class="card">
-        <details>
-          <summary style="cursor:pointer;font-weight:600;color:#1e3a8a;">Simulasi Perubahan Stok Saat Ini (What-If) — klik untuk membuka</summary>
-          <p class="small">Ubah stok aktual dapur di bawah ini untuk menghitung ulang ROP, saran pesan, dan estimasi biaya secara langsung di browser:</p>
-          <div class="whatif-grid" id="whatif-inputs"></div>
-        </details>
-      </div>
-      <div class="kpi-grid" id="p3-kpis"></div>
-      <div class="card">
-        <div class="controls">
-          <div class="ctrl">
-            <label for="statusFilter">Filter Status Prioritas</label>
-            <select id="statusFilter" onchange="recomputeAll()">
-              <option value="ALL">Semua Status</option>
-              <option value="MENDESAK">MENDESAK</option>
-              <option value="PANTAU">PANTAU</option>
-              <option value="AMAN">AMAN</option>
-            </select>
+    <main>
+      <!-- PAGE 1 -->
+      <section id="p1" class="page active">
+        <div class="page-head">
+          <div>
+            <h2>Ringkasan Eksekutif</h2>
+            <p id="p1-sub"></p>
+          </div>
+          <button class="btn" onclick="goToProcurement()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Lihat Rekomendasi Belanja
+          </button>
+        </div>
+        <div class="kpi-grid" id="p1-kpis"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Tren Penjualan Harian &amp; Proyeksi H=3</h3>
+                <div class="card-sub">Aktual 30 hari + ramalan rekursif dengan selang kepercayaan 80%</div>
+              </div>
+            </div>
+            <div id="chart-trend" style="height:330px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Efek Hari Operasional</h3>
+                <div class="card-sub">Rata-rata porsi terjual per hari (Jumat–Minggu lebih tinggi)</div>
+              </div>
+            </div>
+            <div id="chart-dow" style="height:330px;"></div>
           </div>
         </div>
-        <div id="chart-rec" style="height:350px;"></div>
-      </div>
-      <div class="card">
-        <h3>Daftar Rekomendasi & Dasar Keputusan (Traceable)</h3>
-        <div class="table-wrap" id="rec-table"></div>
-        <div style="margin-top:14px;">
-          <button class="btn" onclick="downloadPO()">Unduh Draf Purchase Order (CSV)</button>
-          <a id="wa-btn" class="btn green" target="_blank" rel="noopener">Buka Draf Pesan WhatsApp</a>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Dampak Kebijakan SPK — Simulasi Blind Test 7 Hari (E7)</h3>
+              <div class="card-sub">Perbandingan kebijakan manual konstan (P80) vs sistem cerdas dinamis</div>
+            </div>
+          </div>
+          <div class="kpi-grid" id="p1-e7" style="margin-bottom:8px;"></div>
+          <p class="small" style="margin:0;">Proksi waste menghitung sisa stok harian bahan mudah busuk (shelf life ≤ 5 hari) × 35% biaya satuan. Merupakan simulasi historis, bukan pencatatan limbah dapur aktual.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- PAGE 4 -->
-    <section id="p4" class="page">
-      <div class="header">
-        <h2>Evaluasi Model & Perbandingan Eksperimen</h2>
-        <p id="p4-sub"></p>
-      </div>
-      <div class="card">
-        <h3>Tabel Perbandingan Baseline vs Kandidat Model</h3>
-        <div class="table-wrap" id="model-table"></div>
-      </div>
-      <div class="grid-eq">
-        <div class="card">
-          <h3>Perbandingan MAPE & WAPE Blind Test (%)</h3>
-          <div id="chart-models" style="height:320px;"></div>
+      <!-- PAGE 2 -->
+      <section id="p2" class="page">
+        <div class="page-head">
+          <div>
+            <h2>Prediksi Permintaan per Menu (Horizon H=3)</h2>
+            <p>Dihasilkan secara rekursif oleh model terpilih dengan selang prediksi 80%.</p>
+          </div>
         </div>
         <div class="card">
-          <h3 id="fi-title">Feature Importance</h3>
-          <div id="chart-fi" style="height:320px;"></div>
+          <div class="controls">
+            <div class="ctrl">
+              <label for="catFilter">Filter Kategori</label>
+              <select id="catFilter" onchange="populateMenuOptions(); renderMenuPage();"></select>
+            </div>
+            <div class="ctrl">
+              <label for="menuFilter">Pilih Menu</label>
+              <select id="menuFilter" onchange="renderMenuPage();"></select>
+            </div>
+          </div>
+          <div id="chart-menu" style="height:360px;"></div>
         </div>
-      </div>
-      <div class="card">
-        <h3 id="blind-title">Prediksi vs Aktual Blind Test 7 Hari</h3>
-        <div id="chart-blind" style="height:300px;"></div>
-      </div>
-      <div class="card">
-        <h3>Analisis Kesalahan (Top-10 Deviasi Terbesar)</h3>
-        <div class="table-wrap" id="error-table"></div>
-      </div>
-    </section>
+        <div class="card">
+          <div class="card-head">
+            <h3>Tabel Proyeksi Semua Menu</h3>
+            <span class="card-sub">Diurutkan berdasarkan total kebutuhan 3 hari tertinggi</span>
+          </div>
+          <div class="table-wrap" id="menu-table"></div>
+        </div>
+      </section>
 
-    <!-- PAGE 5 -->
-    <section id="p5" class="page">
-      <div class="header">
-        <h2>Kualitas Data, ETL Audit & SQLite Data Mart</h2>
-        <p>Bukti pembersihan data, pencegahan data leakage, dan struktur 10 tabel SQLite (<code>data/kaching_analytics.db</code>).</p>
-      </div>
-      <div class="card">
-        <h3>Ringkasan Perubahan Sebelum vs Sesudah ETL</h3>
-        <div class="table-wrap" id="etl-table"></div>
-      </div>
-      <div class="grid-eq">
-        <div class="card">
-          <h3>Distribusi Jam Sibuk Operasional</h3>
-          <div id="chart-hour" style="height:300px;"></div>
+      <!-- PAGE 3 -->
+      <section id="p3" class="page">
+        <div class="page-head">
+          <div>
+            <h2>Rekomendasi Pengadaan Bahan Baku (SPK)</h2>
+            <p>Konversi prediksi menu H=3 ke kebutuhan bahan via BOM, Safety Stock (<code>z × σ × √LT</code>), ROP, dan pembulatan pack size.</p>
+          </div>
+          <div>
+            <button class="btn" onclick="downloadPO()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh PO (CSV)
+            </button>
+            <a id="wa-btn" class="btn green" target="_blank" rel="noopener">Draf WhatsApp</a>
+          </div>
         </div>
         <div class="card">
-          <h3>Distribusi Metode Pembayaran</h3>
-          <div id="chart-pay" style="height:300px;"></div>
+          <details class="whatif">
+            <summary>
+              <span>Simulasi What-If: Ubah Stok Dapur Saat Ini</span>
+              <span class="card-sub">Klik untuk buka/tutup ▾</span>
+            </summary>
+            <p class="small">Ubah nilai stok aktual di bawah ini untuk menghitung ulang ROP, saran pesan, dan estimasi biaya secara instan:</p>
+            <div class="whatif-grid" id="whatif-inputs"></div>
+            <div style="margin-top:12px;">
+              <button class="btn ghost" onclick="resetStocks()">Reset ke Stok Awal</button>
+            </div>
+          </details>
         </div>
-      </div>
-      <div class="card">
-        <h3>Status Tabel SQLite Data Mart</h3>
-        <div class="table-wrap" id="sqlite-table"></div>
-      </div>
-    </section>
+        <div class="kpi-grid" id="p3-kpis"></div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Perbandingan Stok Kini vs ROP vs Kebutuhan 3H + SS</h3>
+            <div class="ctrl" style="margin:0;">
+              <select id="statusFilter" onchange="recomputeAll()">
+                <option value="ALL">Semua Status</option>
+                <option value="MENDESAK">MENDESAK saja</option>
+                <option value="PANTAU">PANTAU saja</option>
+                <option value="AMAN">AMAN saja</option>
+              </select>
+            </div>
+          </div>
+          <div id="chart-rec" style="height:350px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Daftar Rekomendasi &amp; Dasar Keputusan (Traceable)</h3>
+          </div>
+          <div class="table-wrap" id="rec-table"></div>
+        </div>
+      </section>
 
-    <!-- PAGE 6 -->
-    <section id="p6" class="page">
-      <div class="header">
-        <h2>Tentang Sistem, Arsitektur & Batasan</h2>
-        <p>Capstone Project Sistem Informasi Cerdas — Universitas Dian Nuswantoro</p>
-      </div>
-      <div class="card">
-        <h3>Arsitektur End-to-End (5 Lapis)</h3>
-        <ol style="line-height:1.7; font-size:0.9rem;">
-          <li><strong>Sumber Data (Sampel Teranonimisasi):</strong> <code>data/raw/*.csv</code> — bebas PII, patuh UU PDP No. 27 Tahun 2022.</li>
-          <li><strong>Pipeline ETL & Feature Engineering:</strong> <code>src/etl_pipeline.py</code> — deduplikasi <code>app_uuid</code>, pembersihan nilai tidak valid, <em>zero-padded daily panel</em> (900 baris), dan fitur lag/rolling berbasis <code>.shift(1)</code> (bebas data leakage).</li>
-          <li><strong>Penyimpanan Analitik:</strong> <code>data/kaching_analytics.db</code> (SQLite, 10 tabel).</li>
-          <li><strong>Pemodelan & Evaluasi:</strong> <code>src/train_evaluate.py</code> — membandingkan <code>B1_SeasonalNaive</code>, <code>B2_MovingAvg7</code>, <code>E2_GLMPoisson</code>, <code>E3_LightGBM</code>, dan <code>E4_CatBoost</code> pada rolling-origin CV 16 fold & blind test 7 hari.</li>
-          <li><strong>Decision Engine & Dashboard:</strong> <code>src/decision_engine.py</code>, Streamlit (<code>app.py</code>), serta versi statis interaktif GitHub Pages (<code>docs/index.html</code>) yang membaca langsung keluaran pipeline.</li>
-        </ol>
-        <h3>Batasan & Penanganan Risiko</h3>
-        <ul style="line-height:1.7; font-size:0.9rem;">
-          <li><strong>Data sampel simulasi:</strong> Transaksi dibuat sintetis realistis agar aman dipublikasikan ke repo publik tanpa menyentuh data riil gerai Kaching POS.</li>
-          <li><strong>Periode 30 hari:</strong> Belum menangkap siklus musiman tahunan (mis. Lebaran, Natal, libur panjang).</li>
-          <li><strong>Human-in-the-loop:</strong> Sistem menghasilkan rekomendasi & draf PO/WhatsApp; keputusan pembelian tetap pada pemilik/manajer.</li>
-          <li><strong>Source Code:</strong> <a href="https://github.com/Syaahnhl/kaching-sic-capstone" target="_blank" rel="noopener">github.com/Syaahnhl/kaching-sic-capstone</a></li>
-        </ul>
-      </div>
-    </section>
-  </main>
+      <!-- PAGE 4 -->
+      <section id="p4" class="page">
+        <div class="page-head">
+          <div>
+            <h2>Evaluasi Model &amp; Perbandingan Eksperimen</h2>
+            <p id="p4-sub"></p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Tabel Perbandingan Baseline vs Kandidat Model</h3></div>
+          <div class="table-wrap" id="model-table"></div>
+        </div>
+        <div class="grid-eq">
+          <div class="card">
+            <div class="card-head"><h3>MAPE &amp; WAPE Blind Test (%)</h3></div>
+            <div id="chart-models" style="height:320px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 id="fi-title">Feature Importance</h3></div>
+            <div id="chart-fi" style="height:320px;"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 id="blind-title">Prediksi vs Aktual Blind Test 7 Hari</h3></div>
+          <div id="chart-blind" style="height:300px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Analisis Kesalahan (Top-10 Deviasi Terbesar)</h3></div>
+          <div class="table-wrap" id="error-table"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 5 -->
+      <section id="p5" class="page">
+        <div class="page-head">
+          <div>
+            <h2>Kualitas Data, ETL Audit &amp; SQLite Data Mart</h2>
+            <p>Bukti pembersihan data, pencegahan data leakage, dan struktur 10 tabel SQLite (<code>data/kaching_analytics.db</code>).</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Ringkasan Perubahan Sebelum vs Sesudah ETL</h3></div>
+          <div class="table-wrap" id="etl-table"></div>
+        </div>
+        <div class="grid-eq">
+          <div class="card">
+            <div class="card-head"><h3>Distribusi Jam Sibuk Operasional</h3></div>
+            <div id="chart-hour" style="height:300px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Distribusi Metode Pembayaran</h3></div>
+            <div id="chart-pay" style="height:300px;"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Status Tabel SQLite Data Mart</h3></div>
+          <div class="table-wrap" id="sqlite-table"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 6 -->
+      <section id="p6" class="page">
+        <div class="page-head">
+          <div>
+            <h2>Tentang Sistem, Arsitektur &amp; Batasan</h2>
+            <p>Capstone Project Sistem Informasi Cerdas &bull; Universitas Dian Nuswantoro</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Arsitektur End-to-End (5 Lapis)</h3></div>
+          <ol style="line-height:1.8; font-size:0.89rem; color:var(--text-secondary); padding-left:20px; margin-top:4px;">
+            <li><strong>Sumber Data (Sampel Teranonimisasi):</strong> <code>data/raw/*.csv</code> — bebas PII, patuh UU PDP No. 27 Tahun 2022.</li>
+            <li><strong>Pipeline ETL &amp; Feature Engineering:</strong> <code>src/etl_pipeline.py</code> — deduplikasi <code>app_uuid</code>, pembersihan nilai tidak valid, <em>zero-padded daily panel</em> (900 baris), dan fitur lag/rolling berbasis <code>.shift(1)</code> (bebas data leakage).</li>
+            <li><strong>Penyimpanan Analitik:</strong> <code>data/kaching_analytics.db</code> (SQLite, 10 tabel).</li>
+            <li><strong>Pemodelan &amp; Evaluasi:</strong> <code>src/train_evaluate.py</code> — membandingkan <code>B1_SeasonalNaive</code>, <code>B2_MovingAvg7</code>, <code>E2_GLMPoisson</code>, <code>E3_LightGBM</code>, dan <code>E4_CatBoost</code> pada rolling-origin CV 16 fold &amp; blind test 7 hari.</li>
+            <li><strong>Decision Engine &amp; Dashboard:</strong> <code>src/decision_engine.py</code>, Streamlit (<code>app.py</code>), dan versi web statis interaktif GitHub Pages (<code>docs/index.html</code>) yang membaca langsung keluaran pipeline.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Batasan &amp; Penanganan Risiko</h3></div>
+          <ul style="line-height:1.8; font-size:0.89rem; color:var(--text-secondary); padding-left:20px; margin-top:4px;">
+            <li><strong>Data sampel simulasi:</strong> Transaksi dibuat sintetis realistis agar aman dipublikasikan tanpa menyentuh sistem produksi Kaching POS maupun data pribadi pelanggan.</li>
+            <li><strong>Periode 30 hari:</strong> Belum menangkap siklus musiman tahunan (mis. Lebaran, Natal, libur panjang).</li>
+            <li><strong>Human-in-the-loop:</strong> Sistem menghasilkan rekomendasi &amp; draf PO/WhatsApp; keputusan akhir pembelian tetap pada pemilik/manajer.</li>
+            <li><strong>Repositori Kode:</strong> <a href="https://github.com/Syaahnhl/kaching-sic-capstone" target="_blank" rel="noopener">github.com/Syaahnhl/kaching-sic-capstone</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script>
     const DATA = __PAYLOAD_JSON__;
     const stockState = {};
     DATA.ingredients.forEach(i => { stockState[i.id] = i.current_stock; });
+    let currentZ = 1.65;
     let lastRecs = [];
+
+    const Z_HINTS = {
+      "1.28": "Hemat modal & minim sisa stok bahan segar (risiko stockout lebih tinggi).",
+      "1.65": "Seimbang antara efisiensi stok & pencegahan stockout.",
+      "2.05": "Prioritas anti-stockout di jam sibuk & akhir pekan.",
+    };
+
+    const PLOT_CFG = { responsive: true, displayModeBar: false };
+    const PLOT_FONT = { family: "Inter, -apple-system, sans-serif", size: 11.5, color: "#475569" };
 
     function rupiah(x) {
       return "Rp " + Math.round(x).toLocaleString("id-ID");
+    }
+
+    function resizeCharts() {
+      document.querySelectorAll(".js-plotly-plot").forEach(el => {
+        try { Plotly.Plots.resize(el); } catch (_) {}
+      });
+    }
+
+    function toggleCollapse() {
+      document.getElementById("sidebar").classList.toggle("collapsed");
+      setTimeout(resizeCharts, 250);
+    }
+
+    function openMobileNav() {
+      document.getElementById("sidebar").classList.add("open");
+      document.getElementById("backdrop").classList.add("show");
+    }
+
+    function closeMobileNav() {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("backdrop").classList.remove("show");
     }
 
     function showPage(id, btn) {
@@ -502,9 +1005,33 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById(id).classList.add("active");
       btn.classList.add("active");
-      setTimeout(() => {
-        window.dispatchEvent(new Event("resize"));
-      }, 60);
+      document.getElementById("top-crumb").textContent = btn.dataset.title || btn.textContent.trim();
+      closeMobileNav();
+      setTimeout(resizeCharts, 60);
+    }
+
+    function goToProcurement() {
+      const btn = document.querySelector('.nav-btn[data-page="p3"]');
+      if (btn) showPage("p3", btn);
+    }
+
+    function setServiceLevel(z, btn) {
+      currentZ = z;
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const pct = z === 1.28 ? "90%" : z === 1.65 ? "95%" : "98%";
+      document.getElementById("sb-z-label").textContent = `${pct} (z=${z.toFixed(2)})`;
+      document.getElementById("sb-z-hint").textContent = Z_HINTS[z.toFixed(2)] || "";
+      recomputeAll();
+    }
+
+    function resetStocks() {
+      DATA.ingredients.forEach(i => {
+        stockState[i.id] = i.current_stock;
+        const el = document.getElementById(`wi_${i.id}`);
+        if (el) el.value = i.current_stock;
+      });
+      recomputeAll();
     }
 
     function computeRecs(z) {
@@ -518,12 +1045,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         let status = "AMAN", reason = "";
         if (cur < rop) {
           status = "MENDESAK";
-          reason = `Stok (${cur.toFixed(1)}) di bawah ROP (${rop.toFixed(1)}); risiko stockout sebelum pengiriman (${i.lead_time} hari).`;
+          reason = `Stok (${cur.toFixed(1)}) < ROP (${rop.toFixed(1)}); risiko stockout sebelum pengiriman (${i.lead_time} hari).`;
         } else if (cur < target) {
           status = "PANTAU";
-          reason = `Stok cukup untuk ROP (${rop.toFixed(1)}), namun di bawah kebutuhan 3H + SS (${target.toFixed(1)}).`;
+          reason = `Stok cukup untuk ROP (${rop.toFixed(1)}), namun < kebutuhan 3H + SS (${target.toFixed(1)}).`;
         } else {
-          reason = `Stok (${cur.toFixed(1)}) mencukupi kebutuhan 3H + Safety Stock (${target.toFixed(1)}).`;
+          reason = `Stok (${cur.toFixed(1)}) mencukupi kebutuhan 3H + SS (${target.toFixed(1)}).`;
         }
         return {
           ...i, current_stock: cur,
@@ -563,7 +1090,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     function recomputeAll() {
-      const z = parseFloat(document.getElementById("serviceLevel").value);
+      const z = currentZ;
       const recs = computeRecs(z);
       lastRecs = recs;
       const sim = computeSimE7(z);
@@ -572,53 +1099,89 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const urgentCount = recs.filter(r => r.status_urgent === "MENDESAK").length;
       const totalPO = recs.reduce((s, r) => s + r.estimated_cost, 0);
 
+      // Update sidebar & topbar badges
+      const uBadge = document.getElementById("nav-urgent-badge");
+      uBadge.textContent = urgentCount;
+      uBadge.className = "nav-badge" + (urgentCount === 0 ? " ok" : "");
+      document.getElementById("sb-model-name").textContent = `${selName} • MAPE ${sel.mape_blind7.toFixed(2)}%`;
+      document.getElementById("top-model-chip").textContent = `${selName} • MAPE ${sel.mape_blind7.toFixed(2)}%`;
+
       // Page 1 KPIs
       document.getElementById("p1-sub").textContent =
-        `Periode Data: ${DATA.etl.date_min} s.d. ${DATA.etl.date_max} (${DATA.etl.n_days} hari) | Model Aktif: ${selName} | Horizon: H=3 hari | z=${z.toFixed(2)}`;
+        `Periode ${DATA.etl.date_min} s.d. ${DATA.etl.date_max} (${DATA.etl.n_days} hari) • Horizon H=3 hari • Service Level z=${z.toFixed(2)}`;
       document.getElementById("p1-kpis").innerHTML = `
-        <div class="kpi"><div class="label">Transaksi Valid (ETL)</div><div class="value">${DATA.etl.n_clean_transactions.toLocaleString("id-ID")}</div><div class="delta">-${DATA.etl.n_raw_transactions - DATA.etl.n_clean_transactions} duplikat/batal/invalid</div></div>
-        <div class="kpi"><div class="label">Total Omzet 30 Hari</div><div class="value">${rupiah(DATA.etl.total_revenue)}</div><div class="delta">${DATA.etl.total_qty_sold.toLocaleString("id-ID")} porsi terjual</div></div>
-        <div class="kpi"><div class="label">MAPE Blind Test (${selName})</div><div class="value">${sel.mape_blind7.toFixed(2)}%</div><div class="delta ${sel.meets_kpi_mape ? "" : "warn"}">${sel.meets_kpi_mape ? "Lulus KPI ≤ 15%" : "Perlu evaluasi"}</div></div>
-        <div class="kpi"><div class="label">Bahan Berstatus MENDESAK</div><div class="value">${urgentCount} / ${recs.length} bahan</div><div class="delta warn">Est. PO: ${rupiah(totalPO)}</div></div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="label">Transaksi Valid (ETL)</span><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span></div>
+          <div class="value">${DATA.etl.n_clean_transactions.toLocaleString("id-ID")}</div>
+          <span class="delta neutral">-${DATA.etl.n_raw_transactions - DATA.etl.n_clean_transactions} duplikat/batal/invalid</span>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="label">Total Omzet 30 Hari</span><span class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div>
+          <div class="value">${rupiah(DATA.etl.total_revenue)}</div>
+          <span class="delta">${DATA.etl.total_qty_sold.toLocaleString("id-ID")} porsi terjual</span>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="label">MAPE Blind Test</span><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span></div>
+          <div class="value">${sel.mape_blind7.toFixed(2)}%</div>
+          <span class="delta ${sel.meets_kpi_mape ? "" : "warn"}">${sel.meets_kpi_mape ? "Lulus KPI ≤ 15%" : "Perlu evaluasi"}</span>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="label">Bahan Status MENDESAK</span><span class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span></div>
+          <div class="value">${urgentCount} / ${recs.length}</div>
+          <span class="delta ${urgentCount > 0 ? "warn" : ""}">Est. PO: ${rupiah(totalPO)}</span>
+        </div>
       `;
 
       document.getElementById("p1-e7").innerHTML = `
-        <div class="kpi"><div class="label">Stockout Rate: Manual (P80)</div><div class="value">${sim.soAPct.toFixed(2)}%</div><div class="delta">${sim.n} observasi bahan-hari</div></div>
-        <div class="kpi"><div class="label">Stockout Rate: Sistem Cerdas (z=${z.toFixed(2)})</div><div class="value">${sim.soBPct.toFixed(2)}%</div><div class="delta">${sim.soChg > 0 ? "+" : ""}${sim.soChg.toFixed(1)}% relatif</div></div>
-        <div class="kpi"><div class="label">Proksi Waste Bahan Segar</div><div class="value">${rupiah(sim.wB)}</div><div class="delta">vs Manual ${rupiah(sim.wA)} (${sim.wChg > 0 ? "+" : ""}${sim.wChg.toFixed(1)}%)</div></div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="label">Stockout: Manual (P80)</span></div>
+          <div class="value">${sim.soAPct.toFixed(2)}%</div>
+          <span class="delta neutral">${sim.n} observasi bahan-hari</span>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="label">Stockout: Sistem Cerdas (z=${z.toFixed(2)})</span></div>
+          <div class="value">${sim.soBPct.toFixed(2)}%</div>
+          <span class="delta ${sim.soChg <= 0 ? "" : "warn"}">${sim.soChg > 0 ? "+" : ""}${sim.soChg.toFixed(1)}% relatif</span>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="label">Proksi Waste Bahan Segar</span></div>
+          <div class="value">${rupiah(sim.wB)}</div>
+          <span class="delta neutral">vs Manual ${rupiah(sim.wA)} (${sim.wChg > 0 ? "+" : ""}${sim.wChg.toFixed(1)}%)</span>
+        </div>
       `;
 
       // Page 3 KPIs + table + chart
       const stFilter = document.getElementById("statusFilter").value;
       const filtered = stFilter === "ALL" ? recs : recs.filter(r => r.status_urgent === stFilter);
       document.getElementById("p3-kpis").innerHTML = `
-        <div class="kpi"><div class="label">MENDESAK (Order Segera)</div><div class="value">${recs.filter(r => r.status_urgent === "MENDESAK").length}</div></div>
-        <div class="kpi"><div class="label">PANTAU</div><div class="value">${recs.filter(r => r.status_urgent === "PANTAU").length}</div></div>
-        <div class="kpi"><div class="label">AMAN</div><div class="value">${recs.filter(r => r.status_urgent === "AMAN").length}</div></div>
-        <div class="kpi"><div class="label">Total Estimasi Belanja</div><div class="value">${rupiah(totalPO)}</div></div>
+        <div class="kpi"><div class="kpi-top"><span class="label">MENDESAK (Order Segera)</span></div><div class="value" style="color:#b91c1c;">${recs.filter(r => r.status_urgent === "MENDESAK").length}</div></div>
+        <div class="kpi"><div class="kpi-top"><span class="label">PANTAU</span></div><div class="value" style="color:#b45309;">${recs.filter(r => r.status_urgent === "PANTAU").length}</div></div>
+        <div class="kpi"><div class="kpi-top"><span class="label">AMAN</span></div><div class="value" style="color:#047857;">${recs.filter(r => r.status_urgent === "AMAN").length}</div></div>
+        <div class="kpi"><div class="kpi-top"><span class="label">Total Estimasi Belanja</span></div><div class="value">${rupiah(totalPO)}</div></div>
       `;
 
       Plotly.newPlot("chart-rec", [
-        { type: "bar", name: "Stok Saat Ini", x: filtered.map(r => r.name), y: filtered.map(r => r.current_stock), marker: { color: "#16a34a" } },
+        { type: "bar", name: "Stok Saat Ini", x: filtered.map(r => r.name), y: filtered.map(r => r.current_stock), marker: { color: "#10b981" } },
         { type: "bar", name: "Reorder Point (ROP)", x: filtered.map(r => r.name), y: filtered.map(r => r.rop), marker: { color: "#f59e0b" } },
         { type: "bar", name: "Kebutuhan 3H + SS", x: filtered.map(r => r.name), y: filtered.map(r => Number((r.demand_3d + r.safety_stock).toFixed(2))), marker: { color: "#1e3a8a" } },
       ], {
-        barmode: "group", margin: { l: 45, r: 10, t: 15, b: 90 },
-        xaxis: { tickangle: -25 }, yaxis: { title: "Kuantitas" },
-        legend: { orientation: "h", y: 1.12 }
-      }, { responsive: true });
+        font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
+        barmode: "group", margin: { l: 45, r: 10, t: 15, b: 92 },
+        xaxis: { tickangle: -24, gridcolor: "#f1f5f9" }, yaxis: { title: "Kuantitas", gridcolor: "#e2e8f0" },
+        legend: { orientation: "h", y: 1.13 }
+      }, PLOT_CFG);
 
       document.getElementById("rec-table").innerHTML = `
         <table><thead><tr>
-          <th>ID</th><th>Bahan Baku</th><th>Satuan</th><th>Stok Kini</th><th>Kebutuhan 3H</th>
-          <th>Safety Stock</th><th>ROP</th><th>Saran Pesan</th><th>Est. Biaya</th><th>Status</th><th>Dasar Rekomendasi</th>
+          <th>ID</th><th>Bahan Baku</th><th>Satuan</th><th class="num">Stok Kini</th><th class="num">Keb. 3H</th>
+          <th class="num">Safety Stock</th><th class="num">ROP</th><th class="num">Saran Pesan</th><th class="num">Est. Biaya</th><th>Status</th><th>Dasar Rekomendasi</th>
         </tr></thead><tbody>
         ${filtered.map(r => `<tr>
-          <td>${r.id}</td><td><strong>${r.name}</strong></td><td>${r.unit}</td>
-          <td>${r.current_stock.toFixed(1)}</td><td>${r.demand_3d.toFixed(2)}</td>
-          <td>${r.safety_stock.toFixed(2)}</td><td>${r.rop.toFixed(2)}</td>
-          <td><strong>${r.order_qty_pack.toFixed(1)}</strong> <span class="small">(pack ${r.pack_size})</span></td>
-          <td>${rupiah(r.estimated_cost)}</td>
+          <td><code>${r.id}</code></td><td><strong>${r.name}</strong></td><td>${r.unit}</td>
+          <td class="num">${r.current_stock.toFixed(1)}</td><td class="num">${r.demand_3d.toFixed(2)}</td>
+          <td class="num">${r.safety_stock.toFixed(2)}</td><td class="num">${r.rop.toFixed(2)}</td>
+          <td class="num"><strong>${r.order_qty_pack.toFixed(1)}</strong> <span class="small">(p:${r.pack_size})</span></td>
+          <td class="num">${rupiah(r.estimated_cost)}</td>
           <td><span class="badge ${r.status_urgent}">${r.status_urgent}</span></td>
           <td class="small">${r.reason}</td>
         </tr>`).join("")}
@@ -632,7 +1195,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         poRows.forEach(r => lines.push(`- ${r.name}: ${r.order_qty_pack.toFixed(1)} ${r.unit} (${r.status_urgent})`));
         lines.push(`Estimasi total: ${rupiah(poRows.reduce((s, r) => s + r.estimated_cost, 0))}. Terima kasih.`);
         waBtn.href = "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
-        waBtn.style.display = "inline-block";
+        waBtn.style.display = "inline-flex";
       } else {
         waBtn.style.display = "none";
       }
@@ -665,19 +1228,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const m = DATA.menus[mid];
       if (!m) return;
       Plotly.newPlot("chart-menu", [
-        { type: "scatter", mode: "lines+markers", name: "Aktual (30 Hari)", x: m.hist_dates, y: m.hist_qty, line: { color: "#1e3a8a", width: 2.3 } },
-        { type: "scatter", mode: "lines+markers", name: "Prediksi (H=3)", x: m.fc_dates, y: m.fc_qty, line: { color: "#0ea5e9", width: 2.5, dash: "dash" } },
+        { type: "scatter", mode: "lines+markers", name: "Aktual (30 Hari)", x: m.hist_dates, y: m.hist_qty, line: { color: "#1e3a8a", width: 2.3 }, marker: { size: 5 } },
+        { type: "scatter", mode: "lines+markers", name: "Prediksi (H=3)", x: m.fc_dates, y: m.fc_qty, line: { color: "#0ea5e9", width: 2.5, dash: "dash" }, marker: { size: 6 } },
         {
-          type: "scatter", fill: "toself", fillcolor: "rgba(14,165,233,0.18)",
+          type: "scatter", fill: "toself", fillcolor: "rgba(14,165,233,0.16)",
           line: { color: "rgba(0,0,0,0)" }, name: "Selang 80%",
           x: [...m.fc_dates, ...[...m.fc_dates].reverse()],
           y: [...m.fc_upper, ...[...m.fc_lower].reverse()]
         }
       ], {
+        font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
         margin: { l: 45, r: 10, t: 30, b: 40 },
-        title: { text: `Historis & Proyeksi — ${m.name}`, font: { size: 14 } },
-        yaxis: { title: "Porsi / Hari" }, legend: { orientation: "h", y: 1.12 }
-      }, { responsive: true });
+        title: { text: `${m.name}`, font: { size: 14, color: "#0f172a" }, x: 0 },
+        xaxis: { gridcolor: "#f1f5f9" }, yaxis: { title: "Porsi / Hari", gridcolor: "#e2e8f0" },
+        legend: { orientation: "h", y: 1.12 }
+      }, PLOT_CFG);
 
       const rows = Object.entries(DATA.menus)
         .filter(([_, x]) => cat === "ALL" || x.category === cat)
@@ -689,38 +1254,43 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         .sort((a, b) => b.tot - a.tot);
       const fcDates = DATA.fc_daily.dates;
       document.getElementById("menu-table").innerHTML = `
-        <table><thead><tr><th>ID</th><th>Menu</th><th>Kategori</th><th>${fcDates[0]}</th><th>${fcDates[1]}</th><th>${fcDates[2]}</th><th>Total 3H</th></tr></thead><tbody>
-        ${rows.map(r => `<tr><td>${r.id}</td><td><strong>${r.name}</strong></td><td>${r.category}</td><td>${r.d1.toFixed(1)}</td><td>${r.d2.toFixed(1)}</td><td>${r.d3.toFixed(1)}</td><td><strong>${r.tot.toFixed(1)}</strong></td></tr>`).join("")}
+        <table><thead><tr><th>ID</th><th>Menu</th><th>Kategori</th><th class="num">${fcDates[0]}</th><th class="num">${fcDates[1]}</th><th class="num">${fcDates[2]}</th><th class="num">Total 3H</th></tr></thead><tbody>
+        ${rows.map(r => `<tr><td><code>${r.id}</code></td><td><strong>${r.name}</strong></td><td>${r.category}</td><td class="num">${r.d1.toFixed(1)}</td><td class="num">${r.d2.toFixed(1)}</td><td class="num">${r.d3.toFixed(1)}</td><td class="num"><strong>${r.tot.toFixed(1)}</strong></td></tr>`).join("")}
         </tbody></table>
       `;
     }
 
     function initStaticCharts() {
-      // Page 1 Trend
       Plotly.newPlot("chart-trend", [
-        { type: "scatter", mode: "lines+markers", name: "Aktual", x: DATA.hist_daily.dates, y: DATA.hist_daily.qty, line: { color: "#1e3a8a", width: 2.4 } },
-        { type: "scatter", mode: "lines+markers", name: `Prediksi (${DATA.exp.selected_model})`, x: DATA.fc_daily.dates, y: DATA.fc_daily.qty, line: { color: "#0ea5e9", width: 2.5, dash: "dash" } },
+        { type: "scatter", mode: "lines+markers", name: "Aktual", x: DATA.hist_daily.dates, y: DATA.hist_daily.qty, line: { color: "#1e3a8a", width: 2.4 }, marker: { size: 5 } },
+        { type: "scatter", mode: "lines+markers", name: `Prediksi (${DATA.exp.selected_model})`, x: DATA.fc_daily.dates, y: DATA.fc_daily.qty, line: { color: "#0ea5e9", width: 2.5, dash: "dash" }, marker: { size: 6 } },
         {
-          type: "scatter", fill: "toself", fillcolor: "rgba(14,165,233,0.18)",
+          type: "scatter", fill: "toself", fillcolor: "rgba(14,165,233,0.16)",
           line: { color: "rgba(0,0,0,0)" }, name: "Selang 80%",
           x: [...DATA.fc_daily.dates, ...[...DATA.fc_daily.dates].reverse()],
           y: [...DATA.fc_daily.upper, ...[...DATA.fc_daily.lower].reverse()]
         }
-      ], { margin: { l: 45, r: 10, t: 10, b: 40 }, yaxis: { title: "Total Porsi / Hari" }, legend: { orientation: "h", y: 1.14 } }, { responsive: true });
+      ], {
+        font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
+        margin: { l: 48, r: 10, t: 10, b: 40 },
+        xaxis: { gridcolor: "#f1f5f9" }, yaxis: { title: "Total Porsi / Hari", gridcolor: "#e2e8f0" },
+        legend: { orientation: "h", y: 1.14 }
+      }, PLOT_CFG);
 
-      // Page 1 DOW
       Plotly.newPlot("chart-dow", [{
         type: "bar", x: DATA.dow.labels, y: DATA.dow.avg_qty, text: DATA.dow.avg_qty, textposition: "outside",
-        marker: { color: DATA.dow.dow_idx.map(d => d >= 4 ? "#1d4ed8" : "#93c5fd") }
-      }], { margin: { l: 45, r: 10, t: 15, b: 35 }, yaxis: { title: "Rata-rata Porsi / Hari" } }, { responsive: true });
+        marker: { color: DATA.dow.dow_idx.map(d => d >= 4 ? "#2563eb" : "#bfdbfe"), line: { width: 0 } }
+      }], {
+        font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
+        margin: { l: 45, r: 10, t: 20, b: 35 },
+        xaxis: { gridcolor: "transparent" }, yaxis: { title: "Rata-rata Porsi / Hari", gridcolor: "#e2e8f0" }
+      }, PLOT_CFG);
 
-      // Page 2 Filters
       const cats = ["ALL", ...new Set(Object.values(DATA.menus).map(m => m.category))].sort();
       document.getElementById("catFilter").innerHTML = cats.map(c => `<option value="${c}">${c === "ALL" ? "Semua Kategori" : c}</option>`).join("");
       populateMenuOptions();
       renderMenuPage();
 
-      // Page 3 What-If inputs
       document.getElementById("whatif-inputs").innerHTML = DATA.ingredients.map(i => `
         <div class="whatif-item">
           <label for="wi_${i.id}">${i.name} (${i.unit})</label>
@@ -729,33 +1299,35 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       `).join("");
 
-      // Page 4 Models
       document.getElementById("p4-sub").textContent =
-        `Periode Latih: ${DATA.exp.train_period} | Blind Test (7H): ${DATA.exp.blind_test_period} | Rolling-Origin CV: ${DATA.exp.cv_folds} fold`;
+        `Periode Latih: ${DATA.exp.train_period} • Blind Test (7H): ${DATA.exp.blind_test_period} • Rolling-Origin CV: ${DATA.exp.cv_folds} fold`;
       const models = [...DATA.exp.models].sort((a, b) => a.wape_blind7 - b.wape_blind7);
       document.getElementById("model-table").innerHTML = `
         <table><thead><tr>
-          <th>Model</th><th>MAPE 16F</th><th>WAPE 16F</th><th>MAPE Blind7</th><th>WAPE Blind7</th><th>MAE</th><th>RMSE</th><th>Bias</th><th>Menang vs Baseline</th><th>KPI ≤15%</th>
+          <th>Model</th><th class="num">MAPE 16F</th><th class="num">WAPE 16F</th><th class="num">MAPE Blind7</th><th class="num">WAPE Blind7</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">Bias</th><th class="num">Menang</th><th>KPI ≤15%</th>
         </tr></thead><tbody>
         ${models.map(m => `<tr style="${m.model_name === DATA.exp.selected_model ? "background:#eff6ff;font-weight:600;" : ""}">
-          <td>${m.model_name}${m.model_name === DATA.exp.selected_model ? " ✅" : ""}</td>
-          <td>${m.mape_16f.toFixed(2)}%</td><td>${m.wape_16f.toFixed(2)}%</td>
-          <td>${m.mape_blind7.toFixed(2)}%</td><td>${m.wape_blind7.toFixed(2)}%</td>
-          <td>${m.mae_blind7.toFixed(3)}</td><td>${m.rmse_blind7.toFixed(3)}</td>
-          <td>${m.bias_blind7.toFixed(3)}</td><td>${m.wins_vs_baseline}</td>
-          <td>${m.meets_kpi_mape ? "✅ Lulus" : "❌ Belum"}</td>
+          <td>${m.model_name}${m.model_name === DATA.exp.selected_model ? ' <span class="badge AMAN" style="margin-left:4px;">TERPILIH</span>' : ""}</td>
+          <td class="num">${m.mape_16f.toFixed(2)}%</td><td class="num">${m.wape_16f.toFixed(2)}%</td>
+          <td class="num">${m.mape_blind7.toFixed(2)}%</td><td class="num">${m.wape_blind7.toFixed(2)}%</td>
+          <td class="num">${m.mae_blind7.toFixed(3)}</td><td class="num">${m.rmse_blind7.toFixed(3)}</td>
+          <td class="num">${m.bias_blind7.toFixed(3)}</td><td class="num">${m.wins_vs_baseline}</td>
+          <td>${m.meets_kpi_mape ? '<span class="badge AMAN">Lulus</span>' : '<span class="badge MENDESAK">Belum</span>'}</td>
         </tr>`).join("")}
         </tbody></table>
       `;
+
       Plotly.newPlot("chart-models", [
         { type: "bar", name: "MAPE Blind7 (%)", x: models.map(m => m.model_name), y: models.map(m => m.mape_blind7), marker: { color: "#0ea5e9" } },
         { type: "bar", name: "WAPE Blind7 (%)", x: models.map(m => m.model_name), y: models.map(m => m.wape_blind7), marker: { color: "#1e3a8a" } },
       ], {
-        barmode: "group", margin: { l: 40, r: 10, t: 15, b: 60 },
-        shapes: [{ type: "line", x0: -0.5, x1: models.length - 0.5, y0: 15, y1: 15, line: { color: "#dc2626", dash: "dash", width: 2 } }],
-        annotations: [{ x: models.length - 1, y: 15, text: "Target KPI ≤15%", showarrow: false, yshift: 10, font: { color: "#dc2626", size: 11 } }],
+        font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
+        barmode: "group", margin: { l: 40, r: 10, t: 15, b: 64 },
+        yaxis: { gridcolor: "#e2e8f0" },
+        shapes: [{ type: "line", x0: -0.5, x1: models.length - 0.5, y0: 15, y1: 15, line: { color: "#dc2626", dash: "dash", width: 1.8 } }],
+        annotations: [{ x: models.length - 1, y: 15, text: "KPI ≤15%", showarrow: false, yshift: 10, font: { color: "#dc2626", size: 11 } }],
         legend: { orientation: "h", y: 1.14 }
-      }, { responsive: true });
+      }, PLOT_CFG);
 
       document.getElementById("fi-title").textContent = `Feature Importance (${DATA.exp.selected_model})`;
       const fiRev = [...DATA.feature_importance].reverse();
@@ -763,38 +1335,54 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         type: "bar", orientation: "h",
         x: fiRev.map(f => f.norm_importance), y: fiRev.map(f => f.feature),
         text: fiRev.map(f => f.norm_importance.toFixed(1) + "%"), textposition: "outside",
-        marker: { color: "#0284c7" }
-      }], { margin: { l: 120, r: 30, t: 10, b: 35 }, xaxis: { title: "Kontribusi Relatif (%)" } }, { responsive: true });
+        marker: { color: "#2563eb" }
+      }], {
+        font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
+        margin: { l: 120, r: 36, t: 10, b: 35 },
+        xaxis: { title: "Kontribusi Relatif (%)", gridcolor: "#e2e8f0" }
+      }, PLOT_CFG);
 
       document.getElementById("blind-title").textContent = `Prediksi vs Aktual Blind Test 7 Hari — ${DATA.exp.selected_model}`;
       Plotly.newPlot("chart-blind", [
         { type: "scatter", mode: "lines+markers", name: "Aktual", x: DATA.blind_daily.dates, y: DATA.blind_daily.act, line: { color: "#1e3a8a", width: 2.5 } },
         { type: "scatter", mode: "lines+markers", name: "Prediksi", x: DATA.blind_daily.dates, y: DATA.blind_daily.pred, line: { color: "#0ea5e9", width: 2.5, dash: "dash" } },
-      ], { margin: { l: 45, r: 10, t: 15, b: 35 }, yaxis: { title: "Total Porsi / Hari" }, legend: { orientation: "h", y: 1.12 } }, { responsive: true });
+      ], {
+        font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
+        margin: { l: 48, r: 10, t: 15, b: 35 },
+        xaxis: { gridcolor: "#f1f5f9" }, yaxis: { title: "Total Porsi / Hari", gridcolor: "#e2e8f0" },
+        legend: { orientation: "h", y: 1.12 }
+      }, PLOT_CFG);
 
       document.getElementById("error-table").innerHTML = `
-        <table><thead><tr><th>Tanggal</th><th>Menu</th><th>Aktual</th><th>Prediksi</th><th>Selisih</th><th>Abs Error</th></tr></thead><tbody>
-        ${DATA.top_errors.map(e => `<tr><td>${e.tanggal}</td><td>${e.menu_name}</td><td>${e.sum_qty}</td><td>${e.y_pred}</td><td>${e.error}</td><td>${e.abs_error}</td></tr>`).join("")}
+        <table><thead><tr><th>Tanggal</th><th>Menu</th><th class="num">Aktual</th><th class="num">Prediksi</th><th class="num">Selisih</th><th class="num">Abs Error</th></tr></thead><tbody>
+        ${DATA.top_errors.map(e => `<tr><td>${e.tanggal}</td><td><strong>${e.menu_name}</strong></td><td class="num">${e.sum_qty}</td><td class="num">${e.y_pred}</td><td class="num">${e.error}</td><td class="num">${e.abs_error}</td></tr>`).join("")}
         </tbody></table>
       `;
 
-      // Page 5 ETL
       document.getElementById("etl-table").innerHTML = `
-        <table><thead><tr><th>Tahap Audit</th><th>Sebelum</th><th>Sesudah</th><th>Keterangan</th></tr></thead><tbody>
-        ${DATA.etl.audit_table.map(a => `<tr><td><strong>${a.tahap}</strong></td><td>${a.sebelum.toLocaleString("id-ID")}</td><td>${a.sesudah.toLocaleString("id-ID")}</td><td class="small">${a.keterangan}</td></tr>`).join("")}
+        <table><thead><tr><th>Tahap Audit</th><th class="num">Sebelum</th><th class="num">Sesudah</th><th>Keterangan</th></tr></thead><tbody>
+        ${DATA.etl.audit_table.map(a => `<tr><td><strong>${a.tahap}</strong></td><td class="num">${a.sebelum.toLocaleString("id-ID")}</td><td class="num">${a.sesudah.toLocaleString("id-ID")}</td><td class="small">${a.keterangan}</td></tr>`).join("")}
         </tbody></table>
       `;
+
       Plotly.newPlot("chart-hour", [{
         type: "bar", x: DATA.hourly.hours.map(h => h + ":00"), y: DATA.hourly.counts,
-        text: DATA.hourly.counts, textposition: "outside", marker: { color: "#1d4ed8" }
-      }], { margin: { l: 45, r: 10, t: 15, b: 40 }, yaxis: { title: "Transaksi" } }, { responsive: true });
+        text: DATA.hourly.counts, textposition: "outside", marker: { color: "#2563eb" }
+      }], {
+        font: PLOT_FONT, paper_bgcolor: "transparent", plot_bgcolor: "transparent",
+        margin: { l: 45, r: 10, t: 20, b: 40 }, yaxis: { title: "Transaksi", gridcolor: "#e2e8f0" }
+      }, PLOT_CFG);
+
       Plotly.newPlot("chart-pay", [{
-        type: "pie", labels: DATA.payments.labels, values: DATA.payments.counts, hole: 0.45
-      }], { margin: { l: 10, r: 10, t: 10, b: 10 } }, { responsive: true });
+        type: "pie", labels: DATA.payments.labels, values: DATA.payments.counts, hole: 0.52,
+        marker: { colors: ["#2563eb", "#10b981", "#f59e0b", "#64748b", "#94a3b8"] }
+      }], {
+        font: PLOT_FONT, paper_bgcolor: "transparent", margin: { l: 10, r: 10, t: 10, b: 10 }
+      }, PLOT_CFG);
 
       document.getElementById("sqlite-table").innerHTML = `
-        <table><thead><tr><th>Tabel SQLite</th><th>Jumlah Baris</th></tr></thead><tbody>
-        ${DATA.sqlite_tables.map(t => `<tr><td><code>${t.table}</code></td><td>${t.rows.toLocaleString("id-ID")}</td></tr>`).join("")}
+        <table><thead><tr><th>Tabel SQLite</th><th class="num">Jumlah Baris</th></tr></thead><tbody>
+        ${DATA.sqlite_tables.map(t => `<tr><td><code>${t.table}</code></td><td class="num">${t.rows.toLocaleString("id-ID")}</td></tr>`).join("")}
         </tbody></table>
       `;
     }
