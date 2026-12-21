@@ -1,0 +1,10 @@
+{
+  "n_obs": 84,
+  "service_level_z": 1.65,
+  "policy_a_stockout_pct": 29.76,
+  "policy_b_stockout_pct": 15.48,
+  "stockout_rel_change_pct": -48.0,
+  "policy_a_waste_rp": 1330873.0,
+  "policy_b_waste_rp": 783752.0,
+  "waste_rel_change_pct": -41.1
+}

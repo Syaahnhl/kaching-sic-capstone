@@ -1,0 +1,10 @@
+feature,importance,signed_coef,norm_importance
+day_of_week,373.0,373.0,22.2
+rolling_mean_7d,290.0,290.0,17.26
+rolling_std_7d,238.0,238.0,14.17
+price_norm,221.0,221.0,13.15
+qty_lag_1,205.0,205.0,12.2
+menu_id_num,151.0,151.0,8.99
+qty_lag_7,149.0,149.0,8.87
+is_payday_window,53.0,53.0,3.15
+is_weekend,0.0,0.0,0.0

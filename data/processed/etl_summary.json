@@ -1,0 +1,55 @@
+{
+  "n_raw_transactions": 4091,
+  "n_clean_transactions": 3929,
+  "n_clean_items": 14054,
+  "total_qty_sold": 20817,
+  "total_revenue": 343957000.0,
+  "n_menus": 30,
+  "n_days": 30,
+  "date_min": "2026-05-01",
+  "date_max": "2026-05-30",
+  "n_dup_uuid": 14,
+  "n_missing_payment": 5,
+  "n_invalid_amount": 3,
+  "n_batal": 145,
+  "n_large_order_days": 1,
+  "n_panel_rows": 900,
+  "audit_table": [
+    {
+      "tahap": "Total Baris Transaksi Mentah",
+      "sebelum": 4091,
+      "sesudah": 3929,
+      "keterangan": "Hanya transaksi status Selesai & total_amount > 0"
+    },
+    {
+      "tahap": "Duplikasi app_uuid",
+      "sebelum": 14,
+      "sesudah": 0,
+      "keterangan": "Deduplikasi deterministik keep='first'"
+    },
+    {
+      "tahap": "Missing payment_method",
+      "sebelum": 5,
+      "sesudah": 0,
+      "keterangan": "Imputasi kategori 'Tidak Diketahui'"
+    },
+    {
+      "tahap": "Nilai Tidak Valid (<= 0)",
+      "sebelum": 3,
+      "sesudah": 0,
+      "keterangan": "Dikeluarkan dari analitik & dicatat di audit_log"
+    },
+    {
+      "tahap": "Transaksi Batal",
+      "sebelum": 145,
+      "sesudah": 0,
+      "keterangan": "Dikecualikan agar tidak membiaskan prediksi demand"
+    },
+    {
+      "tahap": "Panel Harian Top-30 (Zero-Padded)",
+      "sebelum": 900,
+      "sesudah": 900,
+      "keterangan": "30 menu x 30 hari"
+    }
+  ]
+}

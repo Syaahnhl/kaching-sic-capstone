@@ -1,0 +1,71 @@
+{
+  "selected_model": "E3_LightGBM",
+  "target_mape_kpi": 15.0,
+  "train_period": "2026-05-01 s.d. 2026-05-23",
+  "blind_test_period": "2026-05-24 s.d. 2026-05-30",
+  "cv_folds": 16,
+  "residual_std": 5.9601,
+  "trained_at": "2026-12-21T19:22:50",
+  "models": [
+    {
+      "model_name": "B1_SeasonalNaive",
+      "mape_16f": 7.39,
+      "wape_16f": 22.98,
+      "mape_blind7": 9.34,
+      "wape_blind7": 23.85,
+      "mae_blind7": 5.838,
+      "rmse_blind7": 7.557,
+      "bias_blind7": -1.971,
+      "wins_vs_baseline": "-",
+      "meets_kpi_mape": true
+    },
+    {
+      "model_name": "B2_MovingAvg7",
+      "mape_16f": 25.33,
+      "wape_16f": 29.09,
+      "mape_blind7": 25.62,
+      "wape_blind7": 30.3,
+      "mae_blind7": 7.418,
+      "rmse_blind7": 9.878,
+      "bias_blind7": -1.486,
+      "wins_vs_baseline": "-",
+      "meets_kpi_mape": false
+    },
+    {
+      "model_name": "E2_GLMPoisson",
+      "mape_16f": 11.06,
+      "wape_16f": 24.17,
+      "mape_blind7": 22.17,
+      "wape_blind7": 29.67,
+      "mae_blind7": 7.264,
+      "rmse_blind7": 10.803,
+      "bias_blind7": 4.74,
+      "wins_vs_baseline": "3/16",
+      "meets_kpi_mape": false
+    },
+    {
+      "model_name": "E3_LightGBM",
+      "mape_16f": 7.58,
+      "wape_16f": 19.84,
+      "mape_blind7": 8.15,
+      "wape_blind7": 19.86,
+      "mae_blind7": 4.861,
+      "rmse_blind7": 6.29,
+      "bias_blind7": -2.011,
+      "wins_vs_baseline": "12/16",
+      "meets_kpi_mape": true
+    },
+    {
+      "model_name": "E4_CatBoost",
+      "mape_16f": 8.14,
+      "wape_16f": 20.1,
+      "mape_blind7": 17.67,
+      "wape_blind7": 25.39,
+      "mae_blind7": 6.216,
+      "rmse_blind7": 8.426,
+      "bias_blind7": -4.058,
+      "wins_vs_baseline": "12/16",
+      "meets_kpi_mape": false
+    }
+  ]
+}

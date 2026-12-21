@@ -1,0 +1,1051 @@
+tanggal,menu_id,menu_name,category,sum_qty,y_pred,model_name
+2026-05-24,MNU-01,Ayam Goreng Kampung,Makanan Utama,39,31.0,B1_SeasonalNaive
+2026-05-25,MNU-01,Ayam Goreng Kampung,Makanan Utama,20,18.0,B1_SeasonalNaive
+2026-05-26,MNU-01,Ayam Goreng Kampung,Makanan Utama,29,19.0,B1_SeasonalNaive
+2026-05-27,MNU-01,Ayam Goreng Kampung,Makanan Utama,24,25.0,B1_SeasonalNaive
+2026-05-28,MNU-01,Ayam Goreng Kampung,Makanan Utama,32,21.0,B1_SeasonalNaive
+2026-05-29,MNU-01,Ayam Goreng Kampung,Makanan Utama,41,30.0,B1_SeasonalNaive
+2026-05-30,MNU-01,Ayam Goreng Kampung,Makanan Utama,34,30.0,B1_SeasonalNaive
+2026-05-24,MNU-02,Ayam Bakar Madu,Makanan Utama,38,28.0,B1_SeasonalNaive
+2026-05-25,MNU-02,Ayam Bakar Madu,Makanan Utama,16,13.0,B1_SeasonalNaive
+2026-05-26,MNU-02,Ayam Bakar Madu,Makanan Utama,17,17.0,B1_SeasonalNaive
+2026-05-27,MNU-02,Ayam Bakar Madu,Makanan Utama,27,20.0,B1_SeasonalNaive
+2026-05-28,MNU-02,Ayam Bakar Madu,Makanan Utama,24,24.0,B1_SeasonalNaive
+2026-05-29,MNU-02,Ayam Bakar Madu,Makanan Utama,34,38.0,B1_SeasonalNaive
+2026-05-30,MNU-02,Ayam Bakar Madu,Makanan Utama,39,32.0,B1_SeasonalNaive
+2026-05-24,MNU-03,Nila Goreng Kremes,Makanan Utama,22,30.0,B1_SeasonalNaive
+2026-05-25,MNU-03,Nila Goreng Kremes,Makanan Utama,12,23.0,B1_SeasonalNaive
+2026-05-26,MNU-03,Nila Goreng Kremes,Makanan Utama,14,13.0,B1_SeasonalNaive
+2026-05-27,MNU-03,Nila Goreng Kremes,Makanan Utama,16,15.0,B1_SeasonalNaive
+2026-05-28,MNU-03,Nila Goreng Kremes,Makanan Utama,18,26.0,B1_SeasonalNaive
+2026-05-29,MNU-03,Nila Goreng Kremes,Makanan Utama,25,26.0,B1_SeasonalNaive
+2026-05-30,MNU-03,Nila Goreng Kremes,Makanan Utama,41,23.0,B1_SeasonalNaive
+2026-05-24,MNU-04,Nila Bakar Kecap,Makanan Utama,29,17.0,B1_SeasonalNaive
+2026-05-25,MNU-04,Nila Bakar Kecap,Makanan Utama,11,12.0,B1_SeasonalNaive
+2026-05-26,MNU-04,Nila Bakar Kecap,Makanan Utama,10,18.0,B1_SeasonalNaive
+2026-05-27,MNU-04,Nila Bakar Kecap,Makanan Utama,11,11.0,B1_SeasonalNaive
+2026-05-28,MNU-04,Nila Bakar Kecap,Makanan Utama,18,15.0,B1_SeasonalNaive
+2026-05-29,MNU-04,Nila Bakar Kecap,Makanan Utama,14,24.0,B1_SeasonalNaive
+2026-05-30,MNU-04,Nila Bakar Kecap,Makanan Utama,36,27.0,B1_SeasonalNaive
+2026-05-24,MNU-05,Lele Goreng Renyah,Makanan Utama,30,25.0,B1_SeasonalNaive
+2026-05-25,MNU-05,Lele Goreng Renyah,Makanan Utama,10,18.0,B1_SeasonalNaive
+2026-05-26,MNU-05,Lele Goreng Renyah,Makanan Utama,9,12.0,B1_SeasonalNaive
+2026-05-27,MNU-05,Lele Goreng Renyah,Makanan Utama,17,22.0,B1_SeasonalNaive
+2026-05-28,MNU-05,Lele Goreng Renyah,Makanan Utama,20,19.0,B1_SeasonalNaive
+2026-05-29,MNU-05,Lele Goreng Renyah,Makanan Utama,29,27.0,B1_SeasonalNaive
+2026-05-30,MNU-05,Lele Goreng Renyah,Makanan Utama,24,25.0,B1_SeasonalNaive
+2026-05-24,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,17,22.0,B1_SeasonalNaive
+2026-05-25,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,6,5.0,B1_SeasonalNaive
+2026-05-26,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,5,4.0,B1_SeasonalNaive
+2026-05-27,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,15,5.0,B1_SeasonalNaive
+2026-05-28,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,12,23.0,B1_SeasonalNaive
+2026-05-29,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,22,13.0,B1_SeasonalNaive
+2026-05-30,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,16,11.0,B1_SeasonalNaive
+2026-05-24,MNU-07,Nasi Goreng Spesial,Makanan Utama,34,35.0,B1_SeasonalNaive
+2026-05-25,MNU-07,Nasi Goreng Spesial,Makanan Utama,18,17.0,B1_SeasonalNaive
+2026-05-26,MNU-07,Nasi Goreng Spesial,Makanan Utama,13,23.0,B1_SeasonalNaive
+2026-05-27,MNU-07,Nasi Goreng Spesial,Makanan Utama,32,25.0,B1_SeasonalNaive
+2026-05-28,MNU-07,Nasi Goreng Spesial,Makanan Utama,20,13.0,B1_SeasonalNaive
+2026-05-29,MNU-07,Nasi Goreng Spesial,Makanan Utama,43,29.0,B1_SeasonalNaive
+2026-05-30,MNU-07,Nasi Goreng Spesial,Makanan Utama,45,35.0,B1_SeasonalNaive
+2026-05-24,MNU-08,Mie Goreng Jawa,Makanan Utama,25,23.0,B1_SeasonalNaive
+2026-05-25,MNU-08,Mie Goreng Jawa,Makanan Utama,6,14.0,B1_SeasonalNaive
+2026-05-26,MNU-08,Mie Goreng Jawa,Makanan Utama,16,10.0,B1_SeasonalNaive
+2026-05-27,MNU-08,Mie Goreng Jawa,Makanan Utama,22,10.0,B1_SeasonalNaive
+2026-05-28,MNU-08,Mie Goreng Jawa,Makanan Utama,24,20.0,B1_SeasonalNaive
+2026-05-29,MNU-08,Mie Goreng Jawa,Makanan Utama,20,21.0,B1_SeasonalNaive
+2026-05-30,MNU-08,Mie Goreng Jawa,Makanan Utama,23,21.0,B1_SeasonalNaive
+2026-05-24,MNU-09,Capcay Kuah Seafood,Sayuran,13,22.0,B1_SeasonalNaive
+2026-05-25,MNU-09,Capcay Kuah Seafood,Sayuran,8,12.0,B1_SeasonalNaive
+2026-05-26,MNU-09,Capcay Kuah Seafood,Sayuran,17,9.0,B1_SeasonalNaive
+2026-05-27,MNU-09,Capcay Kuah Seafood,Sayuran,13,10.0,B1_SeasonalNaive
+2026-05-28,MNU-09,Capcay Kuah Seafood,Sayuran,15,12.0,B1_SeasonalNaive
+2026-05-29,MNU-09,Capcay Kuah Seafood,Sayuran,15,9.0,B1_SeasonalNaive
+2026-05-30,MNU-09,Capcay Kuah Seafood,Sayuran,12,12.0,B1_SeasonalNaive
+2026-05-24,MNU-10,Cah Kangkung Terasi,Sayuran,28,20.0,B1_SeasonalNaive
+2026-05-25,MNU-10,Cah Kangkung Terasi,Sayuran,14,15.0,B1_SeasonalNaive
+2026-05-26,MNU-10,Cah Kangkung Terasi,Sayuran,19,12.0,B1_SeasonalNaive
+2026-05-27,MNU-10,Cah Kangkung Terasi,Sayuran,22,25.0,B1_SeasonalNaive
+2026-05-28,MNU-10,Cah Kangkung Terasi,Sayuran,24,14.0,B1_SeasonalNaive
+2026-05-29,MNU-10,Cah Kangkung Terasi,Sayuran,26,20.0,B1_SeasonalNaive
+2026-05-30,MNU-10,Cah Kangkung Terasi,Sayuran,43,36.0,B1_SeasonalNaive
+2026-05-24,MNU-11,Sayur Asem Kampung,Sayuran,23,12.0,B1_SeasonalNaive
+2026-05-25,MNU-11,Sayur Asem Kampung,Sayuran,15,3.0,B1_SeasonalNaive
+2026-05-26,MNU-11,Sayur Asem Kampung,Sayuran,7,14.0,B1_SeasonalNaive
+2026-05-27,MNU-11,Sayur Asem Kampung,Sayuran,7,9.0,B1_SeasonalNaive
+2026-05-28,MNU-11,Sayur Asem Kampung,Sayuran,13,14.0,B1_SeasonalNaive
+2026-05-29,MNU-11,Sayur Asem Kampung,Sayuran,17,21.0,B1_SeasonalNaive
+2026-05-30,MNU-11,Sayur Asem Kampung,Sayuran,31,21.0,B1_SeasonalNaive
+2026-05-24,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,34,37.0,B1_SeasonalNaive
+2026-05-25,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,25,17.0,B1_SeasonalNaive
+2026-05-26,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,15,25.0,B1_SeasonalNaive
+2026-05-27,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,22,26.0,B1_SeasonalNaive
+2026-05-28,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,31,19.0,B1_SeasonalNaive
+2026-05-29,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,50,40.0,B1_SeasonalNaive
+2026-05-30,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,54,39.0,B1_SeasonalNaive
+2026-05-24,MNU-13,Mendoan Hangat,Camilan,34,29.0,B1_SeasonalNaive
+2026-05-25,MNU-13,Mendoan Hangat,Camilan,17,20.0,B1_SeasonalNaive
+2026-05-26,MNU-13,Mendoan Hangat,Camilan,12,16.0,B1_SeasonalNaive
+2026-05-27,MNU-13,Mendoan Hangat,Camilan,25,16.0,B1_SeasonalNaive
+2026-05-28,MNU-13,Mendoan Hangat,Camilan,26,27.0,B1_SeasonalNaive
+2026-05-29,MNU-13,Mendoan Hangat,Camilan,34,28.0,B1_SeasonalNaive
+2026-05-30,MNU-13,Mendoan Hangat,Camilan,40,22.0,B1_SeasonalNaive
+2026-05-24,MNU-14,Bakwan Jagung,Camilan,19,16.0,B1_SeasonalNaive
+2026-05-25,MNU-14,Bakwan Jagung,Camilan,13,10.0,B1_SeasonalNaive
+2026-05-26,MNU-14,Bakwan Jagung,Camilan,8,13.0,B1_SeasonalNaive
+2026-05-27,MNU-14,Bakwan Jagung,Camilan,13,12.0,B1_SeasonalNaive
+2026-05-28,MNU-14,Bakwan Jagung,Camilan,11,8.0,B1_SeasonalNaive
+2026-05-29,MNU-14,Bakwan Jagung,Camilan,26,14.0,B1_SeasonalNaive
+2026-05-30,MNU-14,Bakwan Jagung,Camilan,19,19.0,B1_SeasonalNaive
+2026-05-24,MNU-15,Pisang Goreng Keju,Camilan,16,12.0,B1_SeasonalNaive
+2026-05-25,MNU-15,Pisang Goreng Keju,Camilan,13,12.0,B1_SeasonalNaive
+2026-05-26,MNU-15,Pisang Goreng Keju,Camilan,13,14.0,B1_SeasonalNaive
+2026-05-27,MNU-15,Pisang Goreng Keju,Camilan,4,13.0,B1_SeasonalNaive
+2026-05-28,MNU-15,Pisang Goreng Keju,Camilan,18,12.0,B1_SeasonalNaive
+2026-05-29,MNU-15,Pisang Goreng Keju,Camilan,14,13.0,B1_SeasonalNaive
+2026-05-30,MNU-15,Pisang Goreng Keju,Camilan,15,22.0,B1_SeasonalNaive
+2026-05-24,MNU-16,Sambal Terasi Dadak,Pelengkap,44,40.0,B1_SeasonalNaive
+2026-05-25,MNU-16,Sambal Terasi Dadak,Pelengkap,28,19.0,B1_SeasonalNaive
+2026-05-26,MNU-16,Sambal Terasi Dadak,Pelengkap,25,27.0,B1_SeasonalNaive
+2026-05-27,MNU-16,Sambal Terasi Dadak,Pelengkap,28,20.0,B1_SeasonalNaive
+2026-05-28,MNU-16,Sambal Terasi Dadak,Pelengkap,34,38.0,B1_SeasonalNaive
+2026-05-29,MNU-16,Sambal Terasi Dadak,Pelengkap,40,42.0,B1_SeasonalNaive
+2026-05-30,MNU-16,Sambal Terasi Dadak,Pelengkap,53,49.0,B1_SeasonalNaive
+2026-05-24,MNU-17,Sambal Ijo Pedas,Pelengkap,29,28.0,B1_SeasonalNaive
+2026-05-25,MNU-17,Sambal Ijo Pedas,Pelengkap,17,17.0,B1_SeasonalNaive
+2026-05-26,MNU-17,Sambal Ijo Pedas,Pelengkap,18,12.0,B1_SeasonalNaive
+2026-05-27,MNU-17,Sambal Ijo Pedas,Pelengkap,26,17.0,B1_SeasonalNaive
+2026-05-28,MNU-17,Sambal Ijo Pedas,Pelengkap,19,27.0,B1_SeasonalNaive
+2026-05-29,MNU-17,Sambal Ijo Pedas,Pelengkap,46,25.0,B1_SeasonalNaive
+2026-05-30,MNU-17,Sambal Ijo Pedas,Pelengkap,38,34.0,B1_SeasonalNaive
+2026-05-24,MNU-18,Nasi Putih Pulen,Pelengkap,65,65.0,B1_SeasonalNaive
+2026-05-25,MNU-18,Nasi Putih Pulen,Pelengkap,36,36.0,B1_SeasonalNaive
+2026-05-26,MNU-18,Nasi Putih Pulen,Pelengkap,41,63.0,B1_SeasonalNaive
+2026-05-27,MNU-18,Nasi Putih Pulen,Pelengkap,48,47.0,B1_SeasonalNaive
+2026-05-28,MNU-18,Nasi Putih Pulen,Pelengkap,52,61.0,B1_SeasonalNaive
+2026-05-29,MNU-18,Nasi Putih Pulen,Pelengkap,86,85.0,B1_SeasonalNaive
+2026-05-30,MNU-18,Nasi Putih Pulen,Pelengkap,90,115.0,B1_SeasonalNaive
+2026-05-24,MNU-19,Es Teh Manis,Minuman,92,79.0,B1_SeasonalNaive
+2026-05-25,MNU-19,Es Teh Manis,Minuman,45,32.0,B1_SeasonalNaive
+2026-05-26,MNU-19,Es Teh Manis,Minuman,47,42.0,B1_SeasonalNaive
+2026-05-27,MNU-19,Es Teh Manis,Minuman,38,42.0,B1_SeasonalNaive
+2026-05-28,MNU-19,Es Teh Manis,Minuman,67,57.0,B1_SeasonalNaive
+2026-05-29,MNU-19,Es Teh Manis,Minuman,64,69.0,B1_SeasonalNaive
+2026-05-30,MNU-19,Es Teh Manis,Minuman,88,81.0,B1_SeasonalNaive
+2026-05-24,MNU-20,Teh Hangat,Minuman,30,30.0,B1_SeasonalNaive
+2026-05-25,MNU-20,Teh Hangat,Minuman,22,23.0,B1_SeasonalNaive
+2026-05-26,MNU-20,Teh Hangat,Minuman,12,20.0,B1_SeasonalNaive
+2026-05-27,MNU-20,Teh Hangat,Minuman,13,35.0,B1_SeasonalNaive
+2026-05-28,MNU-20,Teh Hangat,Minuman,15,15.0,B1_SeasonalNaive
+2026-05-29,MNU-20,Teh Hangat,Minuman,32,25.0,B1_SeasonalNaive
+2026-05-30,MNU-20,Teh Hangat,Minuman,39,41.0,B1_SeasonalNaive
+2026-05-24,MNU-21,Es Jeruk Peras,Minuman,37,41.0,B1_SeasonalNaive
+2026-05-25,MNU-21,Es Jeruk Peras,Minuman,21,14.0,B1_SeasonalNaive
+2026-05-26,MNU-21,Es Jeruk Peras,Minuman,23,23.0,B1_SeasonalNaive
+2026-05-27,MNU-21,Es Jeruk Peras,Minuman,26,32.0,B1_SeasonalNaive
+2026-05-28,MNU-21,Es Jeruk Peras,Minuman,36,26.0,B1_SeasonalNaive
+2026-05-29,MNU-21,Es Jeruk Peras,Minuman,53,37.0,B1_SeasonalNaive
+2026-05-30,MNU-21,Es Jeruk Peras,Minuman,50,45.0,B1_SeasonalNaive
+2026-05-24,MNU-22,Jeruk Hangat,Minuman,23,14.0,B1_SeasonalNaive
+2026-05-25,MNU-22,Jeruk Hangat,Minuman,20,15.0,B1_SeasonalNaive
+2026-05-26,MNU-22,Jeruk Hangat,Minuman,6,14.0,B1_SeasonalNaive
+2026-05-27,MNU-22,Jeruk Hangat,Minuman,11,12.0,B1_SeasonalNaive
+2026-05-28,MNU-22,Jeruk Hangat,Minuman,18,14.0,B1_SeasonalNaive
+2026-05-29,MNU-22,Jeruk Hangat,Minuman,15,15.0,B1_SeasonalNaive
+2026-05-30,MNU-22,Jeruk Hangat,Minuman,20,35.0,B1_SeasonalNaive
+2026-05-24,MNU-23,Jus Alpukat,Minuman,22,23.0,B1_SeasonalNaive
+2026-05-25,MNU-23,Jus Alpukat,Minuman,16,9.0,B1_SeasonalNaive
+2026-05-26,MNU-23,Jus Alpukat,Minuman,11,10.0,B1_SeasonalNaive
+2026-05-27,MNU-23,Jus Alpukat,Minuman,18,11.0,B1_SeasonalNaive
+2026-05-28,MNU-23,Jus Alpukat,Minuman,21,18.0,B1_SeasonalNaive
+2026-05-29,MNU-23,Jus Alpukat,Minuman,20,21.0,B1_SeasonalNaive
+2026-05-30,MNU-23,Jus Alpukat,Minuman,32,18.0,B1_SeasonalNaive
+2026-05-24,MNU-24,Jus Mangga,Minuman,13,18.0,B1_SeasonalNaive
+2026-05-25,MNU-24,Jus Mangga,Minuman,16,8.0,B1_SeasonalNaive
+2026-05-26,MNU-24,Jus Mangga,Minuman,13,8.0,B1_SeasonalNaive
+2026-05-27,MNU-24,Jus Mangga,Minuman,11,9.0,B1_SeasonalNaive
+2026-05-28,MNU-24,Jus Mangga,Minuman,24,12.0,B1_SeasonalNaive
+2026-05-29,MNU-24,Jus Mangga,Minuman,18,18.0,B1_SeasonalNaive
+2026-05-30,MNU-24,Jus Mangga,Minuman,18,20.0,B1_SeasonalNaive
+2026-05-24,MNU-25,Jus Jambu Merah,Minuman,12,19.0,B1_SeasonalNaive
+2026-05-25,MNU-25,Jus Jambu Merah,Minuman,16,9.0,B1_SeasonalNaive
+2026-05-26,MNU-25,Jus Jambu Merah,Minuman,9,10.0,B1_SeasonalNaive
+2026-05-27,MNU-25,Jus Jambu Merah,Minuman,14,7.0,B1_SeasonalNaive
+2026-05-28,MNU-25,Jus Jambu Merah,Minuman,14,20.0,B1_SeasonalNaive
+2026-05-29,MNU-25,Jus Jambu Merah,Minuman,25,13.0,B1_SeasonalNaive
+2026-05-30,MNU-25,Jus Jambu Merah,Minuman,27,21.0,B1_SeasonalNaive
+2026-05-24,MNU-26,Es Buah Segar,Minuman,23,23.0,B1_SeasonalNaive
+2026-05-25,MNU-26,Es Buah Segar,Minuman,10,8.0,B1_SeasonalNaive
+2026-05-26,MNU-26,Es Buah Segar,Minuman,10,11.0,B1_SeasonalNaive
+2026-05-27,MNU-26,Es Buah Segar,Minuman,11,14.0,B1_SeasonalNaive
+2026-05-28,MNU-26,Es Buah Segar,Minuman,18,21.0,B1_SeasonalNaive
+2026-05-29,MNU-26,Es Buah Segar,Minuman,18,16.0,B1_SeasonalNaive
+2026-05-30,MNU-26,Es Buah Segar,Minuman,30,23.0,B1_SeasonalNaive
+2026-05-24,MNU-27,Kopi Tubruk,Minuman,10,10.0,B1_SeasonalNaive
+2026-05-25,MNU-27,Kopi Tubruk,Minuman,15,12.0,B1_SeasonalNaive
+2026-05-26,MNU-27,Kopi Tubruk,Minuman,7,14.0,B1_SeasonalNaive
+2026-05-27,MNU-27,Kopi Tubruk,Minuman,12,8.0,B1_SeasonalNaive
+2026-05-28,MNU-27,Kopi Tubruk,Minuman,10,12.0,B1_SeasonalNaive
+2026-05-29,MNU-27,Kopi Tubruk,Minuman,9,15.0,B1_SeasonalNaive
+2026-05-30,MNU-27,Kopi Tubruk,Minuman,17,13.0,B1_SeasonalNaive
+2026-05-24,MNU-28,Kopi Susu Gula Aren,Minuman,27,29.0,B1_SeasonalNaive
+2026-05-25,MNU-28,Kopi Susu Gula Aren,Minuman,18,11.0,B1_SeasonalNaive
+2026-05-26,MNU-28,Kopi Susu Gula Aren,Minuman,18,15.0,B1_SeasonalNaive
+2026-05-27,MNU-28,Kopi Susu Gula Aren,Minuman,12,12.0,B1_SeasonalNaive
+2026-05-28,MNU-28,Kopi Susu Gula Aren,Minuman,17,20.0,B1_SeasonalNaive
+2026-05-29,MNU-28,Kopi Susu Gula Aren,Minuman,26,31.0,B1_SeasonalNaive
+2026-05-30,MNU-28,Kopi Susu Gula Aren,Minuman,39,23.0,B1_SeasonalNaive
+2026-05-24,MNU-29,Wedang Jahe,Minuman,14,14.0,B1_SeasonalNaive
+2026-05-25,MNU-29,Wedang Jahe,Minuman,13,8.0,B1_SeasonalNaive
+2026-05-26,MNU-29,Wedang Jahe,Minuman,6,7.0,B1_SeasonalNaive
+2026-05-27,MNU-29,Wedang Jahe,Minuman,12,6.0,B1_SeasonalNaive
+2026-05-28,MNU-29,Wedang Jahe,Minuman,6,5.0,B1_SeasonalNaive
+2026-05-29,MNU-29,Wedang Jahe,Minuman,18,11.0,B1_SeasonalNaive
+2026-05-30,MNU-29,Wedang Jahe,Minuman,14,8.0,B1_SeasonalNaive
+2026-05-24,MNU-30,Air Mineral Botol,Minuman,37,46.0,B1_SeasonalNaive
+2026-05-25,MNU-30,Air Mineral Botol,Minuman,12,22.0,B1_SeasonalNaive
+2026-05-26,MNU-30,Air Mineral Botol,Minuman,28,24.0,B1_SeasonalNaive
+2026-05-27,MNU-30,Air Mineral Botol,Minuman,24,17.0,B1_SeasonalNaive
+2026-05-28,MNU-30,Air Mineral Botol,Minuman,33,22.0,B1_SeasonalNaive
+2026-05-29,MNU-30,Air Mineral Botol,Minuman,47,37.0,B1_SeasonalNaive
+2026-05-30,MNU-30,Air Mineral Botol,Minuman,57,36.0,B1_SeasonalNaive
+2026-05-24,MNU-01,Ayam Goreng Kampung,Makanan Utama,39,24.86,B2_MovingAvg7
+2026-05-25,MNU-01,Ayam Goreng Kampung,Makanan Utama,20,26.0,B2_MovingAvg7
+2026-05-26,MNU-01,Ayam Goreng Kampung,Makanan Utama,29,26.29,B2_MovingAvg7
+2026-05-27,MNU-01,Ayam Goreng Kampung,Makanan Utama,24,27.71,B2_MovingAvg7
+2026-05-28,MNU-01,Ayam Goreng Kampung,Makanan Utama,32,27.57,B2_MovingAvg7
+2026-05-29,MNU-01,Ayam Goreng Kampung,Makanan Utama,41,29.14,B2_MovingAvg7
+2026-05-30,MNU-01,Ayam Goreng Kampung,Makanan Utama,34,30.71,B2_MovingAvg7
+2026-05-24,MNU-02,Ayam Bakar Madu,Makanan Utama,38,24.57,B2_MovingAvg7
+2026-05-25,MNU-02,Ayam Bakar Madu,Makanan Utama,16,26.0,B2_MovingAvg7
+2026-05-26,MNU-02,Ayam Bakar Madu,Makanan Utama,17,26.43,B2_MovingAvg7
+2026-05-27,MNU-02,Ayam Bakar Madu,Makanan Utama,27,26.43,B2_MovingAvg7
+2026-05-28,MNU-02,Ayam Bakar Madu,Makanan Utama,24,27.43,B2_MovingAvg7
+2026-05-29,MNU-02,Ayam Bakar Madu,Makanan Utama,34,27.43,B2_MovingAvg7
+2026-05-30,MNU-02,Ayam Bakar Madu,Makanan Utama,39,26.86,B2_MovingAvg7
+2026-05-24,MNU-03,Nila Goreng Kremes,Makanan Utama,22,22.29,B2_MovingAvg7
+2026-05-25,MNU-03,Nila Goreng Kremes,Makanan Utama,12,21.14,B2_MovingAvg7
+2026-05-26,MNU-03,Nila Goreng Kremes,Makanan Utama,14,19.57,B2_MovingAvg7
+2026-05-27,MNU-03,Nila Goreng Kremes,Makanan Utama,16,19.71,B2_MovingAvg7
+2026-05-28,MNU-03,Nila Goreng Kremes,Makanan Utama,18,19.86,B2_MovingAvg7
+2026-05-29,MNU-03,Nila Goreng Kremes,Makanan Utama,25,18.71,B2_MovingAvg7
+2026-05-30,MNU-03,Nila Goreng Kremes,Makanan Utama,41,18.57,B2_MovingAvg7
+2026-05-24,MNU-04,Nila Bakar Kecap,Makanan Utama,29,17.71,B2_MovingAvg7
+2026-05-25,MNU-04,Nila Bakar Kecap,Makanan Utama,11,19.43,B2_MovingAvg7
+2026-05-26,MNU-04,Nila Bakar Kecap,Makanan Utama,10,19.29,B2_MovingAvg7
+2026-05-27,MNU-04,Nila Bakar Kecap,Makanan Utama,11,18.14,B2_MovingAvg7
+2026-05-28,MNU-04,Nila Bakar Kecap,Makanan Utama,18,18.14,B2_MovingAvg7
+2026-05-29,MNU-04,Nila Bakar Kecap,Makanan Utama,14,18.57,B2_MovingAvg7
+2026-05-30,MNU-04,Nila Bakar Kecap,Makanan Utama,36,17.14,B2_MovingAvg7
+2026-05-24,MNU-05,Lele Goreng Renyah,Makanan Utama,30,21.14,B2_MovingAvg7
+2026-05-25,MNU-05,Lele Goreng Renyah,Makanan Utama,10,21.86,B2_MovingAvg7
+2026-05-26,MNU-05,Lele Goreng Renyah,Makanan Utama,9,20.71,B2_MovingAvg7
+2026-05-27,MNU-05,Lele Goreng Renyah,Makanan Utama,17,20.29,B2_MovingAvg7
+2026-05-28,MNU-05,Lele Goreng Renyah,Makanan Utama,20,19.57,B2_MovingAvg7
+2026-05-29,MNU-05,Lele Goreng Renyah,Makanan Utama,29,19.71,B2_MovingAvg7
+2026-05-30,MNU-05,Lele Goreng Renyah,Makanan Utama,24,20.0,B2_MovingAvg7
+2026-05-24,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,17,11.86,B2_MovingAvg7
+2026-05-25,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,6,11.14,B2_MovingAvg7
+2026-05-26,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,5,11.29,B2_MovingAvg7
+2026-05-27,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,15,11.43,B2_MovingAvg7
+2026-05-28,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,12,12.86,B2_MovingAvg7
+2026-05-29,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,22,11.29,B2_MovingAvg7
+2026-05-30,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,16,12.57,B2_MovingAvg7
+2026-05-24,MNU-07,Nasi Goreng Spesial,Makanan Utama,34,25.29,B2_MovingAvg7
+2026-05-25,MNU-07,Nasi Goreng Spesial,Makanan Utama,18,25.14,B2_MovingAvg7
+2026-05-26,MNU-07,Nasi Goreng Spesial,Makanan Utama,13,25.29,B2_MovingAvg7
+2026-05-27,MNU-07,Nasi Goreng Spesial,Makanan Utama,32,23.86,B2_MovingAvg7
+2026-05-28,MNU-07,Nasi Goreng Spesial,Makanan Utama,20,24.86,B2_MovingAvg7
+2026-05-29,MNU-07,Nasi Goreng Spesial,Makanan Utama,43,25.86,B2_MovingAvg7
+2026-05-30,MNU-07,Nasi Goreng Spesial,Makanan Utama,45,27.86,B2_MovingAvg7
+2026-05-24,MNU-08,Mie Goreng Jawa,Makanan Utama,25,17.0,B2_MovingAvg7
+2026-05-25,MNU-08,Mie Goreng Jawa,Makanan Utama,6,17.29,B2_MovingAvg7
+2026-05-26,MNU-08,Mie Goreng Jawa,Makanan Utama,16,16.14,B2_MovingAvg7
+2026-05-27,MNU-08,Mie Goreng Jawa,Makanan Utama,22,17.0,B2_MovingAvg7
+2026-05-28,MNU-08,Mie Goreng Jawa,Makanan Utama,24,18.71,B2_MovingAvg7
+2026-05-29,MNU-08,Mie Goreng Jawa,Makanan Utama,20,19.29,B2_MovingAvg7
+2026-05-30,MNU-08,Mie Goreng Jawa,Makanan Utama,23,19.14,B2_MovingAvg7
+2026-05-24,MNU-09,Capcay Kuah Seafood,Sayuran,13,12.29,B2_MovingAvg7
+2026-05-25,MNU-09,Capcay Kuah Seafood,Sayuran,8,11.0,B2_MovingAvg7
+2026-05-26,MNU-09,Capcay Kuah Seafood,Sayuran,17,10.43,B2_MovingAvg7
+2026-05-27,MNU-09,Capcay Kuah Seafood,Sayuran,13,11.57,B2_MovingAvg7
+2026-05-28,MNU-09,Capcay Kuah Seafood,Sayuran,15,12.0,B2_MovingAvg7
+2026-05-29,MNU-09,Capcay Kuah Seafood,Sayuran,15,12.43,B2_MovingAvg7
+2026-05-30,MNU-09,Capcay Kuah Seafood,Sayuran,12,13.29,B2_MovingAvg7
+2026-05-24,MNU-10,Cah Kangkung Terasi,Sayuran,28,20.29,B2_MovingAvg7
+2026-05-25,MNU-10,Cah Kangkung Terasi,Sayuran,14,21.43,B2_MovingAvg7
+2026-05-26,MNU-10,Cah Kangkung Terasi,Sayuran,19,21.29,B2_MovingAvg7
+2026-05-27,MNU-10,Cah Kangkung Terasi,Sayuran,22,22.29,B2_MovingAvg7
+2026-05-28,MNU-10,Cah Kangkung Terasi,Sayuran,24,21.86,B2_MovingAvg7
+2026-05-29,MNU-10,Cah Kangkung Terasi,Sayuran,26,23.29,B2_MovingAvg7
+2026-05-30,MNU-10,Cah Kangkung Terasi,Sayuran,43,24.14,B2_MovingAvg7
+2026-05-24,MNU-11,Sayur Asem Kampung,Sayuran,23,13.43,B2_MovingAvg7
+2026-05-25,MNU-11,Sayur Asem Kampung,Sayuran,15,15.0,B2_MovingAvg7
+2026-05-26,MNU-11,Sayur Asem Kampung,Sayuran,7,16.71,B2_MovingAvg7
+2026-05-27,MNU-11,Sayur Asem Kampung,Sayuran,7,15.71,B2_MovingAvg7
+2026-05-28,MNU-11,Sayur Asem Kampung,Sayuran,13,15.43,B2_MovingAvg7
+2026-05-29,MNU-11,Sayur Asem Kampung,Sayuran,17,15.29,B2_MovingAvg7
+2026-05-30,MNU-11,Sayur Asem Kampung,Sayuran,31,14.71,B2_MovingAvg7
+2026-05-24,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,34,29.0,B2_MovingAvg7
+2026-05-25,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,25,28.57,B2_MovingAvg7
+2026-05-26,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,15,29.71,B2_MovingAvg7
+2026-05-27,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,22,28.29,B2_MovingAvg7
+2026-05-28,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,31,27.71,B2_MovingAvg7
+2026-05-29,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,50,29.43,B2_MovingAvg7
+2026-05-30,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,54,30.86,B2_MovingAvg7
+2026-05-24,MNU-13,Mendoan Hangat,Camilan,34,22.57,B2_MovingAvg7
+2026-05-25,MNU-13,Mendoan Hangat,Camilan,17,23.29,B2_MovingAvg7
+2026-05-26,MNU-13,Mendoan Hangat,Camilan,12,22.86,B2_MovingAvg7
+2026-05-27,MNU-13,Mendoan Hangat,Camilan,25,22.29,B2_MovingAvg7
+2026-05-28,MNU-13,Mendoan Hangat,Camilan,26,23.57,B2_MovingAvg7
+2026-05-29,MNU-13,Mendoan Hangat,Camilan,34,23.43,B2_MovingAvg7
+2026-05-30,MNU-13,Mendoan Hangat,Camilan,40,24.29,B2_MovingAvg7
+2026-05-24,MNU-14,Bakwan Jagung,Camilan,19,13.14,B2_MovingAvg7
+2026-05-25,MNU-14,Bakwan Jagung,Camilan,13,13.57,B2_MovingAvg7
+2026-05-26,MNU-14,Bakwan Jagung,Camilan,8,14.0,B2_MovingAvg7
+2026-05-27,MNU-14,Bakwan Jagung,Camilan,13,13.29,B2_MovingAvg7
+2026-05-28,MNU-14,Bakwan Jagung,Camilan,11,13.43,B2_MovingAvg7
+2026-05-29,MNU-14,Bakwan Jagung,Camilan,26,13.86,B2_MovingAvg7
+2026-05-30,MNU-14,Bakwan Jagung,Camilan,19,15.57,B2_MovingAvg7
+2026-05-24,MNU-15,Pisang Goreng Keju,Camilan,16,14.0,B2_MovingAvg7
+2026-05-25,MNU-15,Pisang Goreng Keju,Camilan,13,14.57,B2_MovingAvg7
+2026-05-26,MNU-15,Pisang Goreng Keju,Camilan,13,14.71,B2_MovingAvg7
+2026-05-27,MNU-15,Pisang Goreng Keju,Camilan,4,14.57,B2_MovingAvg7
+2026-05-28,MNU-15,Pisang Goreng Keju,Camilan,18,13.29,B2_MovingAvg7
+2026-05-29,MNU-15,Pisang Goreng Keju,Camilan,14,14.14,B2_MovingAvg7
+2026-05-30,MNU-15,Pisang Goreng Keju,Camilan,15,14.29,B2_MovingAvg7
+2026-05-24,MNU-16,Sambal Terasi Dadak,Pelengkap,44,33.57,B2_MovingAvg7
+2026-05-25,MNU-16,Sambal Terasi Dadak,Pelengkap,28,34.14,B2_MovingAvg7
+2026-05-26,MNU-16,Sambal Terasi Dadak,Pelengkap,25,35.43,B2_MovingAvg7
+2026-05-27,MNU-16,Sambal Terasi Dadak,Pelengkap,28,35.14,B2_MovingAvg7
+2026-05-28,MNU-16,Sambal Terasi Dadak,Pelengkap,34,36.29,B2_MovingAvg7
+2026-05-29,MNU-16,Sambal Terasi Dadak,Pelengkap,40,35.71,B2_MovingAvg7
+2026-05-30,MNU-16,Sambal Terasi Dadak,Pelengkap,53,35.43,B2_MovingAvg7
+2026-05-24,MNU-17,Sambal Ijo Pedas,Pelengkap,29,22.86,B2_MovingAvg7
+2026-05-25,MNU-17,Sambal Ijo Pedas,Pelengkap,17,23.0,B2_MovingAvg7
+2026-05-26,MNU-17,Sambal Ijo Pedas,Pelengkap,18,23.0,B2_MovingAvg7
+2026-05-27,MNU-17,Sambal Ijo Pedas,Pelengkap,26,23.86,B2_MovingAvg7
+2026-05-28,MNU-17,Sambal Ijo Pedas,Pelengkap,19,25.14,B2_MovingAvg7
+2026-05-29,MNU-17,Sambal Ijo Pedas,Pelengkap,46,24.0,B2_MovingAvg7
+2026-05-30,MNU-17,Sambal Ijo Pedas,Pelengkap,38,27.0,B2_MovingAvg7
+2026-05-24,MNU-18,Nasi Putih Pulen,Pelengkap,65,67.43,B2_MovingAvg7
+2026-05-25,MNU-18,Nasi Putih Pulen,Pelengkap,36,67.43,B2_MovingAvg7
+2026-05-26,MNU-18,Nasi Putih Pulen,Pelengkap,41,67.43,B2_MovingAvg7
+2026-05-27,MNU-18,Nasi Putih Pulen,Pelengkap,48,64.29,B2_MovingAvg7
+2026-05-28,MNU-18,Nasi Putih Pulen,Pelengkap,52,64.43,B2_MovingAvg7
+2026-05-29,MNU-18,Nasi Putih Pulen,Pelengkap,86,63.14,B2_MovingAvg7
+2026-05-30,MNU-18,Nasi Putih Pulen,Pelengkap,90,63.29,B2_MovingAvg7
+2026-05-24,MNU-19,Es Teh Manis,Minuman,92,57.43,B2_MovingAvg7
+2026-05-25,MNU-19,Es Teh Manis,Minuman,45,59.29,B2_MovingAvg7
+2026-05-26,MNU-19,Es Teh Manis,Minuman,47,61.14,B2_MovingAvg7
+2026-05-27,MNU-19,Es Teh Manis,Minuman,38,61.86,B2_MovingAvg7
+2026-05-28,MNU-19,Es Teh Manis,Minuman,67,61.29,B2_MovingAvg7
+2026-05-29,MNU-19,Es Teh Manis,Minuman,64,62.71,B2_MovingAvg7
+2026-05-30,MNU-19,Es Teh Manis,Minuman,88,62.0,B2_MovingAvg7
+2026-05-24,MNU-20,Teh Hangat,Minuman,30,27.0,B2_MovingAvg7
+2026-05-25,MNU-20,Teh Hangat,Minuman,22,27.0,B2_MovingAvg7
+2026-05-26,MNU-20,Teh Hangat,Minuman,12,26.86,B2_MovingAvg7
+2026-05-27,MNU-20,Teh Hangat,Minuman,13,25.71,B2_MovingAvg7
+2026-05-28,MNU-20,Teh Hangat,Minuman,15,22.57,B2_MovingAvg7
+2026-05-29,MNU-20,Teh Hangat,Minuman,32,22.57,B2_MovingAvg7
+2026-05-30,MNU-20,Teh Hangat,Minuman,39,23.57,B2_MovingAvg7
+2026-05-24,MNU-21,Es Jeruk Peras,Minuman,37,31.14,B2_MovingAvg7
+2026-05-25,MNU-21,Es Jeruk Peras,Minuman,21,30.57,B2_MovingAvg7
+2026-05-26,MNU-21,Es Jeruk Peras,Minuman,23,31.57,B2_MovingAvg7
+2026-05-27,MNU-21,Es Jeruk Peras,Minuman,26,31.57,B2_MovingAvg7
+2026-05-28,MNU-21,Es Jeruk Peras,Minuman,36,30.71,B2_MovingAvg7
+2026-05-29,MNU-21,Es Jeruk Peras,Minuman,53,32.14,B2_MovingAvg7
+2026-05-30,MNU-21,Es Jeruk Peras,Minuman,50,34.43,B2_MovingAvg7
+2026-05-24,MNU-22,Jeruk Hangat,Minuman,23,17.0,B2_MovingAvg7
+2026-05-25,MNU-22,Jeruk Hangat,Minuman,20,18.29,B2_MovingAvg7
+2026-05-26,MNU-22,Jeruk Hangat,Minuman,6,19.0,B2_MovingAvg7
+2026-05-27,MNU-22,Jeruk Hangat,Minuman,11,17.86,B2_MovingAvg7
+2026-05-28,MNU-22,Jeruk Hangat,Minuman,18,17.71,B2_MovingAvg7
+2026-05-29,MNU-22,Jeruk Hangat,Minuman,15,18.29,B2_MovingAvg7
+2026-05-30,MNU-22,Jeruk Hangat,Minuman,20,18.29,B2_MovingAvg7
+2026-05-24,MNU-23,Jus Alpukat,Minuman,22,15.71,B2_MovingAvg7
+2026-05-25,MNU-23,Jus Alpukat,Minuman,16,15.57,B2_MovingAvg7
+2026-05-26,MNU-23,Jus Alpukat,Minuman,11,16.57,B2_MovingAvg7
+2026-05-27,MNU-23,Jus Alpukat,Minuman,18,16.71,B2_MovingAvg7
+2026-05-28,MNU-23,Jus Alpukat,Minuman,21,17.71,B2_MovingAvg7
+2026-05-29,MNU-23,Jus Alpukat,Minuman,20,18.14,B2_MovingAvg7
+2026-05-30,MNU-23,Jus Alpukat,Minuman,32,18.0,B2_MovingAvg7
+2026-05-24,MNU-24,Jus Mangga,Minuman,13,13.29,B2_MovingAvg7
+2026-05-25,MNU-24,Jus Mangga,Minuman,16,12.57,B2_MovingAvg7
+2026-05-26,MNU-24,Jus Mangga,Minuman,13,13.71,B2_MovingAvg7
+2026-05-27,MNU-24,Jus Mangga,Minuman,11,14.43,B2_MovingAvg7
+2026-05-28,MNU-24,Jus Mangga,Minuman,24,14.71,B2_MovingAvg7
+2026-05-29,MNU-24,Jus Mangga,Minuman,18,16.43,B2_MovingAvg7
+2026-05-30,MNU-24,Jus Mangga,Minuman,18,16.43,B2_MovingAvg7
+2026-05-24,MNU-25,Jus Jambu Merah,Minuman,12,14.14,B2_MovingAvg7
+2026-05-25,MNU-25,Jus Jambu Merah,Minuman,16,13.14,B2_MovingAvg7
+2026-05-26,MNU-25,Jus Jambu Merah,Minuman,9,14.14,B2_MovingAvg7
+2026-05-27,MNU-25,Jus Jambu Merah,Minuman,14,14.0,B2_MovingAvg7
+2026-05-28,MNU-25,Jus Jambu Merah,Minuman,14,15.0,B2_MovingAvg7
+2026-05-29,MNU-25,Jus Jambu Merah,Minuman,25,14.14,B2_MovingAvg7
+2026-05-30,MNU-25,Jus Jambu Merah,Minuman,27,15.86,B2_MovingAvg7
+2026-05-24,MNU-26,Es Buah Segar,Minuman,23,16.57,B2_MovingAvg7
+2026-05-25,MNU-26,Es Buah Segar,Minuman,10,16.57,B2_MovingAvg7
+2026-05-26,MNU-26,Es Buah Segar,Minuman,10,16.86,B2_MovingAvg7
+2026-05-27,MNU-26,Es Buah Segar,Minuman,11,16.71,B2_MovingAvg7
+2026-05-28,MNU-26,Es Buah Segar,Minuman,18,16.29,B2_MovingAvg7
+2026-05-29,MNU-26,Es Buah Segar,Minuman,18,15.86,B2_MovingAvg7
+2026-05-30,MNU-26,Es Buah Segar,Minuman,30,16.14,B2_MovingAvg7
+2026-05-24,MNU-27,Kopi Tubruk,Minuman,10,12.0,B2_MovingAvg7
+2026-05-25,MNU-27,Kopi Tubruk,Minuman,15,12.0,B2_MovingAvg7
+2026-05-26,MNU-27,Kopi Tubruk,Minuman,7,12.43,B2_MovingAvg7
+2026-05-27,MNU-27,Kopi Tubruk,Minuman,12,11.43,B2_MovingAvg7
+2026-05-28,MNU-27,Kopi Tubruk,Minuman,10,12.0,B2_MovingAvg7
+2026-05-29,MNU-27,Kopi Tubruk,Minuman,9,11.71,B2_MovingAvg7
+2026-05-30,MNU-27,Kopi Tubruk,Minuman,17,10.86,B2_MovingAvg7
+2026-05-24,MNU-28,Kopi Susu Gula Aren,Minuman,27,20.14,B2_MovingAvg7
+2026-05-25,MNU-28,Kopi Susu Gula Aren,Minuman,18,19.86,B2_MovingAvg7
+2026-05-26,MNU-28,Kopi Susu Gula Aren,Minuman,18,20.86,B2_MovingAvg7
+2026-05-27,MNU-28,Kopi Susu Gula Aren,Minuman,12,21.29,B2_MovingAvg7
+2026-05-28,MNU-28,Kopi Susu Gula Aren,Minuman,17,21.29,B2_MovingAvg7
+2026-05-29,MNU-28,Kopi Susu Gula Aren,Minuman,26,20.86,B2_MovingAvg7
+2026-05-30,MNU-28,Kopi Susu Gula Aren,Minuman,39,20.14,B2_MovingAvg7
+2026-05-24,MNU-29,Wedang Jahe,Minuman,14,8.43,B2_MovingAvg7
+2026-05-25,MNU-29,Wedang Jahe,Minuman,13,8.43,B2_MovingAvg7
+2026-05-26,MNU-29,Wedang Jahe,Minuman,6,9.14,B2_MovingAvg7
+2026-05-27,MNU-29,Wedang Jahe,Minuman,12,9.0,B2_MovingAvg7
+2026-05-28,MNU-29,Wedang Jahe,Minuman,6,9.86,B2_MovingAvg7
+2026-05-29,MNU-29,Wedang Jahe,Minuman,18,10.0,B2_MovingAvg7
+2026-05-30,MNU-29,Wedang Jahe,Minuman,14,11.0,B2_MovingAvg7
+2026-05-24,MNU-30,Air Mineral Botol,Minuman,37,29.14,B2_MovingAvg7
+2026-05-25,MNU-30,Air Mineral Botol,Minuman,12,27.86,B2_MovingAvg7
+2026-05-26,MNU-30,Air Mineral Botol,Minuman,28,26.43,B2_MovingAvg7
+2026-05-27,MNU-30,Air Mineral Botol,Minuman,24,27.0,B2_MovingAvg7
+2026-05-28,MNU-30,Air Mineral Botol,Minuman,33,28.0,B2_MovingAvg7
+2026-05-29,MNU-30,Air Mineral Botol,Minuman,47,29.57,B2_MovingAvg7
+2026-05-30,MNU-30,Air Mineral Botol,Minuman,57,31.0,B2_MovingAvg7
+2026-05-24,MNU-01,Ayam Goreng Kampung,Makanan Utama,39,27.29,E2_GLMPoisson
+2026-05-25,MNU-01,Ayam Goreng Kampung,Makanan Utama,20,21.07,E2_GLMPoisson
+2026-05-26,MNU-01,Ayam Goreng Kampung,Makanan Utama,29,21.66,E2_GLMPoisson
+2026-05-27,MNU-01,Ayam Goreng Kampung,Makanan Utama,24,26.43,E2_GLMPoisson
+2026-05-28,MNU-01,Ayam Goreng Kampung,Makanan Utama,32,28.36,E2_GLMPoisson
+2026-05-29,MNU-01,Ayam Goreng Kampung,Makanan Utama,41,35.27,E2_GLMPoisson
+2026-05-30,MNU-01,Ayam Goreng Kampung,Makanan Utama,34,37.23,E2_GLMPoisson
+2026-05-24,MNU-02,Ayam Bakar Madu,Makanan Utama,38,27.2,E2_GLMPoisson
+2026-05-25,MNU-02,Ayam Bakar Madu,Makanan Utama,16,20.22,E2_GLMPoisson
+2026-05-26,MNU-02,Ayam Bakar Madu,Makanan Utama,17,20.78,E2_GLMPoisson
+2026-05-27,MNU-02,Ayam Bakar Madu,Makanan Utama,27,24.03,E2_GLMPoisson
+2026-05-28,MNU-02,Ayam Bakar Madu,Makanan Utama,24,29.19,E2_GLMPoisson
+2026-05-29,MNU-02,Ayam Bakar Madu,Makanan Utama,34,35.53,E2_GLMPoisson
+2026-05-30,MNU-02,Ayam Bakar Madu,Makanan Utama,39,34.27,E2_GLMPoisson
+2026-05-24,MNU-03,Nila Goreng Kremes,Makanan Utama,22,24.69,E2_GLMPoisson
+2026-05-25,MNU-03,Nila Goreng Kremes,Makanan Utama,12,17.54,E2_GLMPoisson
+2026-05-26,MNU-03,Nila Goreng Kremes,Makanan Utama,14,17.8,E2_GLMPoisson
+2026-05-27,MNU-03,Nila Goreng Kremes,Makanan Utama,16,20.5,E2_GLMPoisson
+2026-05-28,MNU-03,Nila Goreng Kremes,Makanan Utama,18,25.05,E2_GLMPoisson
+2026-05-29,MNU-03,Nila Goreng Kremes,Makanan Utama,25,27.99,E2_GLMPoisson
+2026-05-30,MNU-03,Nila Goreng Kremes,Makanan Utama,41,27.43,E2_GLMPoisson
+2026-05-24,MNU-04,Nila Bakar Kecap,Makanan Utama,29,21.52,E2_GLMPoisson
+2026-05-25,MNU-04,Nila Bakar Kecap,Makanan Utama,11,16.76,E2_GLMPoisson
+2026-05-26,MNU-04,Nila Bakar Kecap,Makanan Utama,10,18.01,E2_GLMPoisson
+2026-05-27,MNU-04,Nila Bakar Kecap,Makanan Utama,11,19.5,E2_GLMPoisson
+2026-05-28,MNU-04,Nila Bakar Kecap,Makanan Utama,18,22.69,E2_GLMPoisson
+2026-05-29,MNU-04,Nila Bakar Kecap,Makanan Utama,14,28.12,E2_GLMPoisson
+2026-05-30,MNU-04,Nila Bakar Kecap,Makanan Utama,36,26.9,E2_GLMPoisson
+2026-05-24,MNU-05,Lele Goreng Renyah,Makanan Utama,30,26.32,E2_GLMPoisson
+2026-05-25,MNU-05,Lele Goreng Renyah,Makanan Utama,10,20.23,E2_GLMPoisson
+2026-05-26,MNU-05,Lele Goreng Renyah,Makanan Utama,9,20.29,E2_GLMPoisson
+2026-05-27,MNU-05,Lele Goreng Renyah,Makanan Utama,17,24.55,E2_GLMPoisson
+2026-05-28,MNU-05,Lele Goreng Renyah,Makanan Utama,20,28.18,E2_GLMPoisson
+2026-05-29,MNU-05,Lele Goreng Renyah,Makanan Utama,29,34.02,E2_GLMPoisson
+2026-05-30,MNU-05,Lele Goreng Renyah,Makanan Utama,24,34.36,E2_GLMPoisson
+2026-05-24,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,17,17.73,E2_GLMPoisson
+2026-05-25,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,6,12.29,E2_GLMPoisson
+2026-05-26,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,5,13.02,E2_GLMPoisson
+2026-05-27,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,15,14.67,E2_GLMPoisson
+2026-05-28,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,12,19.52,E2_GLMPoisson
+2026-05-29,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,22,19.41,E2_GLMPoisson
+2026-05-30,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,16,20.33,E2_GLMPoisson
+2026-05-24,MNU-07,Nasi Goreng Spesial,Makanan Utama,34,30.57,E2_GLMPoisson
+2026-05-25,MNU-07,Nasi Goreng Spesial,Makanan Utama,18,20.68,E2_GLMPoisson
+2026-05-26,MNU-07,Nasi Goreng Spesial,Makanan Utama,13,22.35,E2_GLMPoisson
+2026-05-27,MNU-07,Nasi Goreng Spesial,Makanan Utama,32,25.31,E2_GLMPoisson
+2026-05-28,MNU-07,Nasi Goreng Spesial,Makanan Utama,20,29.52,E2_GLMPoisson
+2026-05-29,MNU-07,Nasi Goreng Spesial,Makanan Utama,43,34.26,E2_GLMPoisson
+2026-05-30,MNU-07,Nasi Goreng Spesial,Makanan Utama,45,40.96,E2_GLMPoisson
+2026-05-24,MNU-08,Mie Goreng Jawa,Makanan Utama,25,24.02,E2_GLMPoisson
+2026-05-25,MNU-08,Mie Goreng Jawa,Makanan Utama,6,17.91,E2_GLMPoisson
+2026-05-26,MNU-08,Mie Goreng Jawa,Makanan Utama,16,18.26,E2_GLMPoisson
+2026-05-27,MNU-08,Mie Goreng Jawa,Makanan Utama,22,21.56,E2_GLMPoisson
+2026-05-28,MNU-08,Mie Goreng Jawa,Makanan Utama,24,26.73,E2_GLMPoisson
+2026-05-29,MNU-08,Mie Goreng Jawa,Makanan Utama,20,30.96,E2_GLMPoisson
+2026-05-30,MNU-08,Mie Goreng Jawa,Makanan Utama,23,29.4,E2_GLMPoisson
+2026-05-24,MNU-09,Capcay Kuah Seafood,Sayuran,13,20.28,E2_GLMPoisson
+2026-05-25,MNU-09,Capcay Kuah Seafood,Sayuran,8,13.74,E2_GLMPoisson
+2026-05-26,MNU-09,Capcay Kuah Seafood,Sayuran,17,14.86,E2_GLMPoisson
+2026-05-27,MNU-09,Capcay Kuah Seafood,Sayuran,13,18.16,E2_GLMPoisson
+2026-05-28,MNU-09,Capcay Kuah Seafood,Sayuran,15,20.38,E2_GLMPoisson
+2026-05-29,MNU-09,Capcay Kuah Seafood,Sayuran,15,22.94,E2_GLMPoisson
+2026-05-30,MNU-09,Capcay Kuah Seafood,Sayuran,12,22.68,E2_GLMPoisson
+2026-05-24,MNU-10,Cah Kangkung Terasi,Sayuran,28,28.9,E2_GLMPoisson
+2026-05-25,MNU-10,Cah Kangkung Terasi,Sayuran,14,20.98,E2_GLMPoisson
+2026-05-26,MNU-10,Cah Kangkung Terasi,Sayuran,19,21.68,E2_GLMPoisson
+2026-05-27,MNU-10,Cah Kangkung Terasi,Sayuran,22,26.99,E2_GLMPoisson
+2026-05-28,MNU-10,Cah Kangkung Terasi,Sayuran,24,28.66,E2_GLMPoisson
+2026-05-29,MNU-10,Cah Kangkung Terasi,Sayuran,26,33.72,E2_GLMPoisson
+2026-05-30,MNU-10,Cah Kangkung Terasi,Sayuran,43,36.79,E2_GLMPoisson
+2026-05-24,MNU-11,Sayur Asem Kampung,Sayuran,23,23.9,E2_GLMPoisson
+2026-05-25,MNU-11,Sayur Asem Kampung,Sayuran,15,17.95,E2_GLMPoisson
+2026-05-26,MNU-11,Sayur Asem Kampung,Sayuran,7,20.22,E2_GLMPoisson
+2026-05-27,MNU-11,Sayur Asem Kampung,Sayuran,7,21.58,E2_GLMPoisson
+2026-05-28,MNU-11,Sayur Asem Kampung,Sayuran,13,25.31,E2_GLMPoisson
+2026-05-29,MNU-11,Sayur Asem Kampung,Sayuran,17,30.79,E2_GLMPoisson
+2026-05-30,MNU-11,Sayur Asem Kampung,Sayuran,31,30.13,E2_GLMPoisson
+2026-05-24,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,34,36.05,E2_GLMPoisson
+2026-05-25,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,25,23.47,E2_GLMPoisson
+2026-05-26,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,15,26.2,E2_GLMPoisson
+2026-05-27,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,22,29.01,E2_GLMPoisson
+2026-05-28,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,31,32.45,E2_GLMPoisson
+2026-05-29,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,50,43.71,E2_GLMPoisson
+2026-05-30,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,54,48.98,E2_GLMPoisson
+2026-05-24,MNU-13,Mendoan Hangat,Camilan,34,27.15,E2_GLMPoisson
+2026-05-25,MNU-13,Mendoan Hangat,Camilan,17,21.45,E2_GLMPoisson
+2026-05-26,MNU-13,Mendoan Hangat,Camilan,12,21.75,E2_GLMPoisson
+2026-05-27,MNU-13,Mendoan Hangat,Camilan,25,24.21,E2_GLMPoisson
+2026-05-28,MNU-13,Mendoan Hangat,Camilan,26,31.26,E2_GLMPoisson
+2026-05-29,MNU-13,Mendoan Hangat,Camilan,34,35.6,E2_GLMPoisson
+2026-05-30,MNU-13,Mendoan Hangat,Camilan,40,35.39,E2_GLMPoisson
+2026-05-24,MNU-14,Bakwan Jagung,Camilan,19,22.38,E2_GLMPoisson
+2026-05-25,MNU-14,Bakwan Jagung,Camilan,13,16.74,E2_GLMPoisson
+2026-05-26,MNU-14,Bakwan Jagung,Camilan,8,18.63,E2_GLMPoisson
+2026-05-27,MNU-14,Bakwan Jagung,Camilan,13,20.54,E2_GLMPoisson
+2026-05-28,MNU-14,Bakwan Jagung,Camilan,11,23.15,E2_GLMPoisson
+2026-05-29,MNU-14,Bakwan Jagung,Camilan,26,26.7,E2_GLMPoisson
+2026-05-30,MNU-14,Bakwan Jagung,Camilan,19,30.37,E2_GLMPoisson
+2026-05-24,MNU-15,Pisang Goreng Keju,Camilan,16,21.04,E2_GLMPoisson
+2026-05-25,MNU-15,Pisang Goreng Keju,Camilan,13,15.71,E2_GLMPoisson
+2026-05-26,MNU-15,Pisang Goreng Keju,Camilan,13,17.67,E2_GLMPoisson
+2026-05-27,MNU-15,Pisang Goreng Keju,Camilan,4,19.81,E2_GLMPoisson
+2026-05-28,MNU-15,Pisang Goreng Keju,Camilan,18,21.85,E2_GLMPoisson
+2026-05-29,MNU-15,Pisang Goreng Keju,Camilan,14,26.87,E2_GLMPoisson
+2026-05-30,MNU-15,Pisang Goreng Keju,Camilan,15,27.1,E2_GLMPoisson
+2026-05-24,MNU-16,Sambal Terasi Dadak,Pelengkap,44,44.41,E2_GLMPoisson
+2026-05-25,MNU-16,Sambal Terasi Dadak,Pelengkap,28,29.37,E2_GLMPoisson
+2026-05-26,MNU-16,Sambal Terasi Dadak,Pelengkap,25,31.54,E2_GLMPoisson
+2026-05-27,MNU-16,Sambal Terasi Dadak,Pelengkap,28,33.63,E2_GLMPoisson
+2026-05-28,MNU-16,Sambal Terasi Dadak,Pelengkap,34,42.29,E2_GLMPoisson
+2026-05-29,MNU-16,Sambal Terasi Dadak,Pelengkap,40,50.28,E2_GLMPoisson
+2026-05-30,MNU-16,Sambal Terasi Dadak,Pelengkap,53,52.31,E2_GLMPoisson
+2026-05-24,MNU-17,Sambal Ijo Pedas,Pelengkap,29,32.64,E2_GLMPoisson
+2026-05-25,MNU-17,Sambal Ijo Pedas,Pelengkap,17,22.82,E2_GLMPoisson
+2026-05-26,MNU-17,Sambal Ijo Pedas,Pelengkap,18,23.48,E2_GLMPoisson
+2026-05-27,MNU-17,Sambal Ijo Pedas,Pelengkap,26,27.02,E2_GLMPoisson
+2026-05-28,MNU-17,Sambal Ijo Pedas,Pelengkap,19,33.65,E2_GLMPoisson
+2026-05-29,MNU-17,Sambal Ijo Pedas,Pelengkap,46,36.18,E2_GLMPoisson
+2026-05-30,MNU-17,Sambal Ijo Pedas,Pelengkap,38,47.09,E2_GLMPoisson
+2026-05-24,MNU-18,Nasi Putih Pulen,Pelengkap,65,113.83,E2_GLMPoisson
+2026-05-25,MNU-18,Nasi Putih Pulen,Pelengkap,36,56.37,E2_GLMPoisson
+2026-05-26,MNU-18,Nasi Putih Pulen,Pelengkap,41,65.56,E2_GLMPoisson
+2026-05-27,MNU-18,Nasi Putih Pulen,Pelengkap,48,69.61,E2_GLMPoisson
+2026-05-28,MNU-18,Nasi Putih Pulen,Pelengkap,52,88.98,E2_GLMPoisson
+2026-05-29,MNU-18,Nasi Putih Pulen,Pelengkap,86,119.68,E2_GLMPoisson
+2026-05-30,MNU-18,Nasi Putih Pulen,Pelengkap,90,167.81,E2_GLMPoisson
+2026-05-24,MNU-19,Es Teh Manis,Minuman,92,85.95,E2_GLMPoisson
+2026-05-25,MNU-19,Es Teh Manis,Minuman,45,54.91,E2_GLMPoisson
+2026-05-26,MNU-19,Es Teh Manis,Minuman,47,50.6,E2_GLMPoisson
+2026-05-27,MNU-19,Es Teh Manis,Minuman,38,57.11,E2_GLMPoisson
+2026-05-28,MNU-19,Es Teh Manis,Minuman,67,68.65,E2_GLMPoisson
+2026-05-29,MNU-19,Es Teh Manis,Minuman,64,97.64,E2_GLMPoisson
+2026-05-30,MNU-19,Es Teh Manis,Minuman,88,100.1,E2_GLMPoisson
+2026-05-24,MNU-20,Teh Hangat,Minuman,30,34.58,E2_GLMPoisson
+2026-05-25,MNU-20,Teh Hangat,Minuman,22,24.0,E2_GLMPoisson
+2026-05-26,MNU-20,Teh Hangat,Minuman,12,25.54,E2_GLMPoisson
+2026-05-27,MNU-20,Teh Hangat,Minuman,13,30.85,E2_GLMPoisson
+2026-05-28,MNU-20,Teh Hangat,Minuman,15,30.17,E2_GLMPoisson
+2026-05-29,MNU-20,Teh Hangat,Minuman,32,36.69,E2_GLMPoisson
+2026-05-30,MNU-20,Teh Hangat,Minuman,39,43.76,E2_GLMPoisson
+2026-05-24,MNU-21,Es Jeruk Peras,Minuman,37,36.65,E2_GLMPoisson
+2026-05-25,MNU-21,Es Jeruk Peras,Minuman,21,22.37,E2_GLMPoisson
+2026-05-26,MNU-21,Es Jeruk Peras,Minuman,23,24.06,E2_GLMPoisson
+2026-05-27,MNU-21,Es Jeruk Peras,Minuman,26,29.07,E2_GLMPoisson
+2026-05-28,MNU-21,Es Jeruk Peras,Minuman,36,32.01,E2_GLMPoisson
+2026-05-29,MNU-21,Es Jeruk Peras,Minuman,53,41.07,E2_GLMPoisson
+2026-05-30,MNU-21,Es Jeruk Peras,Minuman,50,49.16,E2_GLMPoisson
+2026-05-24,MNU-22,Jeruk Hangat,Minuman,23,25.37,E2_GLMPoisson
+2026-05-25,MNU-22,Jeruk Hangat,Minuman,20,18.66,E2_GLMPoisson
+2026-05-26,MNU-22,Jeruk Hangat,Minuman,6,20.65,E2_GLMPoisson
+2026-05-27,MNU-22,Jeruk Hangat,Minuman,11,21.85,E2_GLMPoisson
+2026-05-28,MNU-22,Jeruk Hangat,Minuman,18,25.64,E2_GLMPoisson
+2026-05-29,MNU-22,Jeruk Hangat,Minuman,15,30.17,E2_GLMPoisson
+2026-05-30,MNU-22,Jeruk Hangat,Minuman,20,32.84,E2_GLMPoisson
+2026-05-24,MNU-23,Jus Alpukat,Minuman,22,20.96,E2_GLMPoisson
+2026-05-25,MNU-23,Jus Alpukat,Minuman,16,14.91,E2_GLMPoisson
+2026-05-26,MNU-23,Jus Alpukat,Minuman,11,16.27,E2_GLMPoisson
+2026-05-27,MNU-23,Jus Alpukat,Minuman,18,17.95,E2_GLMPoisson
+2026-05-28,MNU-23,Jus Alpukat,Minuman,21,21.74,E2_GLMPoisson
+2026-05-29,MNU-23,Jus Alpukat,Minuman,20,25.57,E2_GLMPoisson
+2026-05-30,MNU-23,Jus Alpukat,Minuman,32,24.13,E2_GLMPoisson
+2026-05-24,MNU-24,Jus Mangga,Minuman,13,20.05,E2_GLMPoisson
+2026-05-25,MNU-24,Jus Mangga,Minuman,16,13.75,E2_GLMPoisson
+2026-05-26,MNU-24,Jus Mangga,Minuman,13,15.75,E2_GLMPoisson
+2026-05-27,MNU-24,Jus Mangga,Minuman,11,17.45,E2_GLMPoisson
+2026-05-28,MNU-24,Jus Mangga,Minuman,24,19.75,E2_GLMPoisson
+2026-05-29,MNU-24,Jus Mangga,Minuman,18,25.59,E2_GLMPoisson
+2026-05-30,MNU-24,Jus Mangga,Minuman,18,24.41,E2_GLMPoisson
+2026-05-24,MNU-25,Jus Jambu Merah,Minuman,12,20.61,E2_GLMPoisson
+2026-05-25,MNU-25,Jus Jambu Merah,Minuman,16,13.98,E2_GLMPoisson
+2026-05-26,MNU-25,Jus Jambu Merah,Minuman,9,16.22,E2_GLMPoisson
+2026-05-27,MNU-25,Jus Jambu Merah,Minuman,14,17.36,E2_GLMPoisson
+2026-05-28,MNU-25,Jus Jambu Merah,Minuman,14,21.57,E2_GLMPoisson
+2026-05-29,MNU-25,Jus Jambu Merah,Minuman,25,22.86,E2_GLMPoisson
+2026-05-30,MNU-25,Jus Jambu Merah,Minuman,27,25.82,E2_GLMPoisson
+2026-05-24,MNU-26,Es Buah Segar,Minuman,23,20.89,E2_GLMPoisson
+2026-05-25,MNU-26,Es Buah Segar,Minuman,10,14.55,E2_GLMPoisson
+2026-05-26,MNU-26,Es Buah Segar,Minuman,10,15.57,E2_GLMPoisson
+2026-05-27,MNU-26,Es Buah Segar,Minuman,11,17.97,E2_GLMPoisson
+2026-05-28,MNU-26,Es Buah Segar,Minuman,18,21.41,E2_GLMPoisson
+2026-05-29,MNU-26,Es Buah Segar,Minuman,18,24.02,E2_GLMPoisson
+2026-05-30,MNU-26,Es Buah Segar,Minuman,30,24.45,E2_GLMPoisson
+2026-05-24,MNU-27,Kopi Tubruk,Minuman,10,18.25,E2_GLMPoisson
+2026-05-25,MNU-27,Kopi Tubruk,Minuman,15,13.98,E2_GLMPoisson
+2026-05-26,MNU-27,Kopi Tubruk,Minuman,7,16.51,E2_GLMPoisson
+2026-05-27,MNU-27,Kopi Tubruk,Minuman,12,17.3,E2_GLMPoisson
+2026-05-28,MNU-27,Kopi Tubruk,Minuman,10,20.46,E2_GLMPoisson
+2026-05-29,MNU-27,Kopi Tubruk,Minuman,9,23.31,E2_GLMPoisson
+2026-05-30,MNU-27,Kopi Tubruk,Minuman,17,21.98,E2_GLMPoisson
+2026-05-24,MNU-28,Kopi Susu Gula Aren,Minuman,27,22.49,E2_GLMPoisson
+2026-05-25,MNU-28,Kopi Susu Gula Aren,Minuman,18,15.53,E2_GLMPoisson
+2026-05-26,MNU-28,Kopi Susu Gula Aren,Minuman,18,16.98,E2_GLMPoisson
+2026-05-27,MNU-28,Kopi Susu Gula Aren,Minuman,12,18.71,E2_GLMPoisson
+2026-05-28,MNU-28,Kopi Susu Gula Aren,Minuman,17,21.58,E2_GLMPoisson
+2026-05-29,MNU-28,Kopi Susu Gula Aren,Minuman,26,26.85,E2_GLMPoisson
+2026-05-30,MNU-28,Kopi Susu Gula Aren,Minuman,39,25.19,E2_GLMPoisson
+2026-05-24,MNU-29,Wedang Jahe,Minuman,14,17.17,E2_GLMPoisson
+2026-05-25,MNU-29,Wedang Jahe,Minuman,13,13.06,E2_GLMPoisson
+2026-05-26,MNU-29,Wedang Jahe,Minuman,6,14.76,E2_GLMPoisson
+2026-05-27,MNU-29,Wedang Jahe,Minuman,12,16.0,E2_GLMPoisson
+2026-05-28,MNU-29,Wedang Jahe,Minuman,6,18.53,E2_GLMPoisson
+2026-05-29,MNU-29,Wedang Jahe,Minuman,18,21.03,E2_GLMPoisson
+2026-05-30,MNU-29,Wedang Jahe,Minuman,14,21.88,E2_GLMPoisson
+2026-05-24,MNU-30,Air Mineral Botol,Minuman,37,34.27,E2_GLMPoisson
+2026-05-25,MNU-30,Air Mineral Botol,Minuman,12,21.55,E2_GLMPoisson
+2026-05-26,MNU-30,Air Mineral Botol,Minuman,28,22.33,E2_GLMPoisson
+2026-05-27,MNU-30,Air Mineral Botol,Minuman,24,26.15,E2_GLMPoisson
+2026-05-28,MNU-30,Air Mineral Botol,Minuman,33,29.57,E2_GLMPoisson
+2026-05-29,MNU-30,Air Mineral Botol,Minuman,47,38.65,E2_GLMPoisson
+2026-05-30,MNU-30,Air Mineral Botol,Minuman,57,41.86,E2_GLMPoisson
+2026-05-24,MNU-01,Ayam Goreng Kampung,Makanan Utama,39,29.06,E3_LightGBM
+2026-05-25,MNU-01,Ayam Goreng Kampung,Makanan Utama,20,18.85,E3_LightGBM
+2026-05-26,MNU-01,Ayam Goreng Kampung,Makanan Utama,29,18.7,E3_LightGBM
+2026-05-27,MNU-01,Ayam Goreng Kampung,Makanan Utama,24,16.21,E3_LightGBM
+2026-05-28,MNU-01,Ayam Goreng Kampung,Makanan Utama,32,20.18,E3_LightGBM
+2026-05-29,MNU-01,Ayam Goreng Kampung,Makanan Utama,41,30.24,E3_LightGBM
+2026-05-30,MNU-01,Ayam Goreng Kampung,Makanan Utama,34,30.02,E3_LightGBM
+2026-05-24,MNU-02,Ayam Bakar Madu,Makanan Utama,38,29.97,E3_LightGBM
+2026-05-25,MNU-02,Ayam Bakar Madu,Makanan Utama,16,19.7,E3_LightGBM
+2026-05-26,MNU-02,Ayam Bakar Madu,Makanan Utama,17,18.87,E3_LightGBM
+2026-05-27,MNU-02,Ayam Bakar Madu,Makanan Utama,27,20.4,E3_LightGBM
+2026-05-28,MNU-02,Ayam Bakar Madu,Makanan Utama,24,20.74,E3_LightGBM
+2026-05-29,MNU-02,Ayam Bakar Madu,Makanan Utama,34,32.21,E3_LightGBM
+2026-05-30,MNU-02,Ayam Bakar Madu,Makanan Utama,39,33.41,E3_LightGBM
+2026-05-24,MNU-03,Nila Goreng Kremes,Makanan Utama,22,27.75,E3_LightGBM
+2026-05-25,MNU-03,Nila Goreng Kremes,Makanan Utama,12,13.08,E3_LightGBM
+2026-05-26,MNU-03,Nila Goreng Kremes,Makanan Utama,14,11.75,E3_LightGBM
+2026-05-27,MNU-03,Nila Goreng Kremes,Makanan Utama,16,12.24,E3_LightGBM
+2026-05-28,MNU-03,Nila Goreng Kremes,Makanan Utama,18,18.91,E3_LightGBM
+2026-05-29,MNU-03,Nila Goreng Kremes,Makanan Utama,25,26.63,E3_LightGBM
+2026-05-30,MNU-03,Nila Goreng Kremes,Makanan Utama,41,26.92,E3_LightGBM
+2026-05-24,MNU-04,Nila Bakar Kecap,Makanan Utama,29,23.14,E3_LightGBM
+2026-05-25,MNU-04,Nila Bakar Kecap,Makanan Utama,11,12.95,E3_LightGBM
+2026-05-26,MNU-04,Nila Bakar Kecap,Makanan Utama,10,13.12,E3_LightGBM
+2026-05-27,MNU-04,Nila Bakar Kecap,Makanan Utama,11,13.83,E3_LightGBM
+2026-05-28,MNU-04,Nila Bakar Kecap,Makanan Utama,18,15.97,E3_LightGBM
+2026-05-29,MNU-04,Nila Bakar Kecap,Makanan Utama,14,22.5,E3_LightGBM
+2026-05-30,MNU-04,Nila Bakar Kecap,Makanan Utama,36,21.56,E3_LightGBM
+2026-05-24,MNU-05,Lele Goreng Renyah,Makanan Utama,30,26.54,E3_LightGBM
+2026-05-25,MNU-05,Lele Goreng Renyah,Makanan Utama,10,14.33,E3_LightGBM
+2026-05-26,MNU-05,Lele Goreng Renyah,Makanan Utama,9,15.69,E3_LightGBM
+2026-05-27,MNU-05,Lele Goreng Renyah,Makanan Utama,17,13.97,E3_LightGBM
+2026-05-28,MNU-05,Lele Goreng Renyah,Makanan Utama,20,17.6,E3_LightGBM
+2026-05-29,MNU-05,Lele Goreng Renyah,Makanan Utama,29,24.19,E3_LightGBM
+2026-05-30,MNU-05,Lele Goreng Renyah,Makanan Utama,24,26.61,E3_LightGBM
+2026-05-24,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,17,15.73,E3_LightGBM
+2026-05-25,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,6,11.01,E3_LightGBM
+2026-05-26,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,5,10.47,E3_LightGBM
+2026-05-27,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,15,10.55,E3_LightGBM
+2026-05-28,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,12,13.05,E3_LightGBM
+2026-05-29,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,22,15.72,E3_LightGBM
+2026-05-30,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,16,17.03,E3_LightGBM
+2026-05-24,MNU-07,Nasi Goreng Spesial,Makanan Utama,34,34.22,E3_LightGBM
+2026-05-25,MNU-07,Nasi Goreng Spesial,Makanan Utama,18,18.96,E3_LightGBM
+2026-05-26,MNU-07,Nasi Goreng Spesial,Makanan Utama,13,17.79,E3_LightGBM
+2026-05-27,MNU-07,Nasi Goreng Spesial,Makanan Utama,32,17.3,E3_LightGBM
+2026-05-28,MNU-07,Nasi Goreng Spesial,Makanan Utama,20,22.03,E3_LightGBM
+2026-05-29,MNU-07,Nasi Goreng Spesial,Makanan Utama,43,27.66,E3_LightGBM
+2026-05-30,MNU-07,Nasi Goreng Spesial,Makanan Utama,45,34.34,E3_LightGBM
+2026-05-24,MNU-08,Mie Goreng Jawa,Makanan Utama,25,22.1,E3_LightGBM
+2026-05-25,MNU-08,Mie Goreng Jawa,Makanan Utama,6,11.23,E3_LightGBM
+2026-05-26,MNU-08,Mie Goreng Jawa,Makanan Utama,16,11.34,E3_LightGBM
+2026-05-27,MNU-08,Mie Goreng Jawa,Makanan Utama,22,12.45,E3_LightGBM
+2026-05-28,MNU-08,Mie Goreng Jawa,Makanan Utama,24,15.91,E3_LightGBM
+2026-05-29,MNU-08,Mie Goreng Jawa,Makanan Utama,20,24.87,E3_LightGBM
+2026-05-30,MNU-08,Mie Goreng Jawa,Makanan Utama,23,24.37,E3_LightGBM
+2026-05-24,MNU-09,Capcay Kuah Seafood,Sayuran,13,16.29,E3_LightGBM
+2026-05-25,MNU-09,Capcay Kuah Seafood,Sayuran,8,9.28,E3_LightGBM
+2026-05-26,MNU-09,Capcay Kuah Seafood,Sayuran,17,10.12,E3_LightGBM
+2026-05-27,MNU-09,Capcay Kuah Seafood,Sayuran,13,10.22,E3_LightGBM
+2026-05-28,MNU-09,Capcay Kuah Seafood,Sayuran,15,12.27,E3_LightGBM
+2026-05-29,MNU-09,Capcay Kuah Seafood,Sayuran,15,17.4,E3_LightGBM
+2026-05-30,MNU-09,Capcay Kuah Seafood,Sayuran,12,19.05,E3_LightGBM
+2026-05-24,MNU-10,Cah Kangkung Terasi,Sayuran,28,27.04,E3_LightGBM
+2026-05-25,MNU-10,Cah Kangkung Terasi,Sayuran,14,14.98,E3_LightGBM
+2026-05-26,MNU-10,Cah Kangkung Terasi,Sayuran,19,15.74,E3_LightGBM
+2026-05-27,MNU-10,Cah Kangkung Terasi,Sayuran,22,17.4,E3_LightGBM
+2026-05-28,MNU-10,Cah Kangkung Terasi,Sayuran,24,20.04,E3_LightGBM
+2026-05-29,MNU-10,Cah Kangkung Terasi,Sayuran,26,28.06,E3_LightGBM
+2026-05-30,MNU-10,Cah Kangkung Terasi,Sayuran,43,29.72,E3_LightGBM
+2026-05-24,MNU-11,Sayur Asem Kampung,Sayuran,23,18.06,E3_LightGBM
+2026-05-25,MNU-11,Sayur Asem Kampung,Sayuran,15,12.35,E3_LightGBM
+2026-05-26,MNU-11,Sayur Asem Kampung,Sayuran,7,10.88,E3_LightGBM
+2026-05-27,MNU-11,Sayur Asem Kampung,Sayuran,7,11.09,E3_LightGBM
+2026-05-28,MNU-11,Sayur Asem Kampung,Sayuran,13,14.07,E3_LightGBM
+2026-05-29,MNU-11,Sayur Asem Kampung,Sayuran,17,17.67,E3_LightGBM
+2026-05-30,MNU-11,Sayur Asem Kampung,Sayuran,31,19.1,E3_LightGBM
+2026-05-24,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,34,36.56,E3_LightGBM
+2026-05-25,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,25,23.88,E3_LightGBM
+2026-05-26,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,15,22.7,E3_LightGBM
+2026-05-27,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,22,21.87,E3_LightGBM
+2026-05-28,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,31,24.47,E3_LightGBM
+2026-05-29,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,50,33.23,E3_LightGBM
+2026-05-30,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,54,39.25,E3_LightGBM
+2026-05-24,MNU-13,Mendoan Hangat,Camilan,34,26.73,E3_LightGBM
+2026-05-25,MNU-13,Mendoan Hangat,Camilan,17,16.31,E3_LightGBM
+2026-05-26,MNU-13,Mendoan Hangat,Camilan,12,15.99,E3_LightGBM
+2026-05-27,MNU-13,Mendoan Hangat,Camilan,25,16.18,E3_LightGBM
+2026-05-28,MNU-13,Mendoan Hangat,Camilan,26,21.89,E3_LightGBM
+2026-05-29,MNU-13,Mendoan Hangat,Camilan,34,28.62,E3_LightGBM
+2026-05-30,MNU-13,Mendoan Hangat,Camilan,40,28.94,E3_LightGBM
+2026-05-24,MNU-14,Bakwan Jagung,Camilan,19,18.51,E3_LightGBM
+2026-05-25,MNU-14,Bakwan Jagung,Camilan,13,10.58,E3_LightGBM
+2026-05-26,MNU-14,Bakwan Jagung,Camilan,8,10.79,E3_LightGBM
+2026-05-27,MNU-14,Bakwan Jagung,Camilan,13,10.85,E3_LightGBM
+2026-05-28,MNU-14,Bakwan Jagung,Camilan,11,13.27,E3_LightGBM
+2026-05-29,MNU-14,Bakwan Jagung,Camilan,26,16.97,E3_LightGBM
+2026-05-30,MNU-14,Bakwan Jagung,Camilan,19,20.02,E3_LightGBM
+2026-05-24,MNU-15,Pisang Goreng Keju,Camilan,16,18.77,E3_LightGBM
+2026-05-25,MNU-15,Pisang Goreng Keju,Camilan,13,10.58,E3_LightGBM
+2026-05-26,MNU-15,Pisang Goreng Keju,Camilan,13,10.63,E3_LightGBM
+2026-05-27,MNU-15,Pisang Goreng Keju,Camilan,4,11.0,E3_LightGBM
+2026-05-28,MNU-15,Pisang Goreng Keju,Camilan,18,14.06,E3_LightGBM
+2026-05-29,MNU-15,Pisang Goreng Keju,Camilan,14,17.96,E3_LightGBM
+2026-05-30,MNU-15,Pisang Goreng Keju,Camilan,15,17.51,E3_LightGBM
+2026-05-24,MNU-16,Sambal Terasi Dadak,Pelengkap,44,40.65,E3_LightGBM
+2026-05-25,MNU-16,Sambal Terasi Dadak,Pelengkap,28,24.39,E3_LightGBM
+2026-05-26,MNU-16,Sambal Terasi Dadak,Pelengkap,25,21.48,E3_LightGBM
+2026-05-27,MNU-16,Sambal Terasi Dadak,Pelengkap,28,22.67,E3_LightGBM
+2026-05-28,MNU-16,Sambal Terasi Dadak,Pelengkap,34,33.24,E3_LightGBM
+2026-05-29,MNU-16,Sambal Terasi Dadak,Pelengkap,40,39.74,E3_LightGBM
+2026-05-30,MNU-16,Sambal Terasi Dadak,Pelengkap,53,39.74,E3_LightGBM
+2026-05-24,MNU-17,Sambal Ijo Pedas,Pelengkap,29,28.99,E3_LightGBM
+2026-05-25,MNU-17,Sambal Ijo Pedas,Pelengkap,17,17.84,E3_LightGBM
+2026-05-26,MNU-17,Sambal Ijo Pedas,Pelengkap,18,17.38,E3_LightGBM
+2026-05-27,MNU-17,Sambal Ijo Pedas,Pelengkap,26,18.67,E3_LightGBM
+2026-05-28,MNU-17,Sambal Ijo Pedas,Pelengkap,19,20.95,E3_LightGBM
+2026-05-29,MNU-17,Sambal Ijo Pedas,Pelengkap,46,31.32,E3_LightGBM
+2026-05-30,MNU-17,Sambal Ijo Pedas,Pelengkap,38,38.51,E3_LightGBM
+2026-05-24,MNU-18,Nasi Putih Pulen,Pelengkap,65,71.25,E3_LightGBM
+2026-05-25,MNU-18,Nasi Putih Pulen,Pelengkap,36,38.76,E3_LightGBM
+2026-05-26,MNU-18,Nasi Putih Pulen,Pelengkap,41,43.8,E3_LightGBM
+2026-05-27,MNU-18,Nasi Putih Pulen,Pelengkap,48,43.27,E3_LightGBM
+2026-05-28,MNU-18,Nasi Putih Pulen,Pelengkap,52,55.99,E3_LightGBM
+2026-05-29,MNU-18,Nasi Putih Pulen,Pelengkap,86,80.15,E3_LightGBM
+2026-05-30,MNU-18,Nasi Putih Pulen,Pelengkap,90,84.69,E3_LightGBM
+2026-05-24,MNU-19,Es Teh Manis,Minuman,92,74.52,E3_LightGBM
+2026-05-25,MNU-19,Es Teh Manis,Minuman,45,35.05,E3_LightGBM
+2026-05-26,MNU-19,Es Teh Manis,Minuman,47,41.8,E3_LightGBM
+2026-05-27,MNU-19,Es Teh Manis,Minuman,38,43.31,E3_LightGBM
+2026-05-28,MNU-19,Es Teh Manis,Minuman,67,51.87,E3_LightGBM
+2026-05-29,MNU-19,Es Teh Manis,Minuman,64,68.83,E3_LightGBM
+2026-05-30,MNU-19,Es Teh Manis,Minuman,88,80.2,E3_LightGBM
+2026-05-24,MNU-20,Teh Hangat,Minuman,30,34.3,E3_LightGBM
+2026-05-25,MNU-20,Teh Hangat,Minuman,22,20.39,E3_LightGBM
+2026-05-26,MNU-20,Teh Hangat,Minuman,12,23.91,E3_LightGBM
+2026-05-27,MNU-20,Teh Hangat,Minuman,13,25.64,E3_LightGBM
+2026-05-28,MNU-20,Teh Hangat,Minuman,15,21.08,E3_LightGBM
+2026-05-29,MNU-20,Teh Hangat,Minuman,32,33.04,E3_LightGBM
+2026-05-30,MNU-20,Teh Hangat,Minuman,39,34.45,E3_LightGBM
+2026-05-24,MNU-21,Es Jeruk Peras,Minuman,37,38.84,E3_LightGBM
+2026-05-25,MNU-21,Es Jeruk Peras,Minuman,21,25.4,E3_LightGBM
+2026-05-26,MNU-21,Es Jeruk Peras,Minuman,23,21.67,E3_LightGBM
+2026-05-27,MNU-21,Es Jeruk Peras,Minuman,26,26.64,E3_LightGBM
+2026-05-28,MNU-21,Es Jeruk Peras,Minuman,36,23.45,E3_LightGBM
+2026-05-29,MNU-21,Es Jeruk Peras,Minuman,53,39.17,E3_LightGBM
+2026-05-30,MNU-21,Es Jeruk Peras,Minuman,50,41.93,E3_LightGBM
+2026-05-24,MNU-22,Jeruk Hangat,Minuman,23,23.38,E3_LightGBM
+2026-05-25,MNU-22,Jeruk Hangat,Minuman,20,13.66,E3_LightGBM
+2026-05-26,MNU-22,Jeruk Hangat,Minuman,6,13.82,E3_LightGBM
+2026-05-27,MNU-22,Jeruk Hangat,Minuman,11,14.98,E3_LightGBM
+2026-05-28,MNU-22,Jeruk Hangat,Minuman,18,16.42,E3_LightGBM
+2026-05-29,MNU-22,Jeruk Hangat,Minuman,15,21.51,E3_LightGBM
+2026-05-30,MNU-22,Jeruk Hangat,Minuman,20,25.03,E3_LightGBM
+2026-05-24,MNU-23,Jus Alpukat,Minuman,22,19.88,E3_LightGBM
+2026-05-25,MNU-23,Jus Alpukat,Minuman,16,12.06,E3_LightGBM
+2026-05-26,MNU-23,Jus Alpukat,Minuman,11,10.87,E3_LightGBM
+2026-05-27,MNU-23,Jus Alpukat,Minuman,18,11.2,E3_LightGBM
+2026-05-28,MNU-23,Jus Alpukat,Minuman,21,15.79,E3_LightGBM
+2026-05-29,MNU-23,Jus Alpukat,Minuman,20,22.08,E3_LightGBM
+2026-05-30,MNU-23,Jus Alpukat,Minuman,32,22.81,E3_LightGBM
+2026-05-24,MNU-24,Jus Mangga,Minuman,13,17.82,E3_LightGBM
+2026-05-25,MNU-24,Jus Mangga,Minuman,16,10.78,E3_LightGBM
+2026-05-26,MNU-24,Jus Mangga,Minuman,13,10.74,E3_LightGBM
+2026-05-27,MNU-24,Jus Mangga,Minuman,11,10.43,E3_LightGBM
+2026-05-28,MNU-24,Jus Mangga,Minuman,24,12.32,E3_LightGBM
+2026-05-29,MNU-24,Jus Mangga,Minuman,18,19.97,E3_LightGBM
+2026-05-30,MNU-24,Jus Mangga,Minuman,18,20.14,E3_LightGBM
+2026-05-24,MNU-25,Jus Jambu Merah,Minuman,12,17.82,E3_LightGBM
+2026-05-25,MNU-25,Jus Jambu Merah,Minuman,16,9.97,E3_LightGBM
+2026-05-26,MNU-25,Jus Jambu Merah,Minuman,9,10.09,E3_LightGBM
+2026-05-27,MNU-25,Jus Jambu Merah,Minuman,14,10.39,E3_LightGBM
+2026-05-28,MNU-25,Jus Jambu Merah,Minuman,14,13.68,E3_LightGBM
+2026-05-29,MNU-25,Jus Jambu Merah,Minuman,25,17.05,E3_LightGBM
+2026-05-30,MNU-25,Jus Jambu Merah,Minuman,27,19.74,E3_LightGBM
+2026-05-24,MNU-26,Es Buah Segar,Minuman,23,22.65,E3_LightGBM
+2026-05-25,MNU-26,Es Buah Segar,Minuman,10,10.09,E3_LightGBM
+2026-05-26,MNU-26,Es Buah Segar,Minuman,10,11.28,E3_LightGBM
+2026-05-27,MNU-26,Es Buah Segar,Minuman,11,11.73,E3_LightGBM
+2026-05-28,MNU-26,Es Buah Segar,Minuman,18,14.41,E3_LightGBM
+2026-05-29,MNU-26,Es Buah Segar,Minuman,18,19.39,E3_LightGBM
+2026-05-30,MNU-26,Es Buah Segar,Minuman,30,20.22,E3_LightGBM
+2026-05-24,MNU-27,Kopi Tubruk,Minuman,10,16.54,E3_LightGBM
+2026-05-25,MNU-27,Kopi Tubruk,Minuman,15,9.15,E3_LightGBM
+2026-05-26,MNU-27,Kopi Tubruk,Minuman,7,9.24,E3_LightGBM
+2026-05-27,MNU-27,Kopi Tubruk,Minuman,12,9.61,E3_LightGBM
+2026-05-28,MNU-27,Kopi Tubruk,Minuman,10,11.6,E3_LightGBM
+2026-05-29,MNU-27,Kopi Tubruk,Minuman,9,16.33,E3_LightGBM
+2026-05-30,MNU-27,Kopi Tubruk,Minuman,17,16.72,E3_LightGBM
+2026-05-24,MNU-28,Kopi Susu Gula Aren,Minuman,27,25.81,E3_LightGBM
+2026-05-25,MNU-28,Kopi Susu Gula Aren,Minuman,18,12.25,E3_LightGBM
+2026-05-26,MNU-28,Kopi Susu Gula Aren,Minuman,18,12.52,E3_LightGBM
+2026-05-27,MNU-28,Kopi Susu Gula Aren,Minuman,12,12.83,E3_LightGBM
+2026-05-28,MNU-28,Kopi Susu Gula Aren,Minuman,17,16.35,E3_LightGBM
+2026-05-29,MNU-28,Kopi Susu Gula Aren,Minuman,26,23.98,E3_LightGBM
+2026-05-30,MNU-28,Kopi Susu Gula Aren,Minuman,39,25.5,E3_LightGBM
+2026-05-24,MNU-29,Wedang Jahe,Minuman,14,14.32,E3_LightGBM
+2026-05-25,MNU-29,Wedang Jahe,Minuman,13,9.02,E3_LightGBM
+2026-05-26,MNU-29,Wedang Jahe,Minuman,6,10.17,E3_LightGBM
+2026-05-27,MNU-29,Wedang Jahe,Minuman,12,10.1,E3_LightGBM
+2026-05-28,MNU-29,Wedang Jahe,Minuman,6,12.08,E3_LightGBM
+2026-05-29,MNU-29,Wedang Jahe,Minuman,18,13.92,E3_LightGBM
+2026-05-30,MNU-29,Wedang Jahe,Minuman,14,14.56,E3_LightGBM
+2026-05-24,MNU-30,Air Mineral Botol,Minuman,37,38.0,E3_LightGBM
+2026-05-25,MNU-30,Air Mineral Botol,Minuman,12,23.05,E3_LightGBM
+2026-05-26,MNU-30,Air Mineral Botol,Minuman,28,20.62,E3_LightGBM
+2026-05-27,MNU-30,Air Mineral Botol,Minuman,24,23.04,E3_LightGBM
+2026-05-28,MNU-30,Air Mineral Botol,Minuman,33,24.09,E3_LightGBM
+2026-05-29,MNU-30,Air Mineral Botol,Minuman,47,38.45,E3_LightGBM
+2026-05-30,MNU-30,Air Mineral Botol,Minuman,57,40.72,E3_LightGBM
+2026-05-24,MNU-01,Ayam Goreng Kampung,Makanan Utama,39,29.86,E4_CatBoost
+2026-05-25,MNU-01,Ayam Goreng Kampung,Makanan Utama,20,13.21,E4_CatBoost
+2026-05-26,MNU-01,Ayam Goreng Kampung,Makanan Utama,29,15.75,E4_CatBoost
+2026-05-27,MNU-01,Ayam Goreng Kampung,Makanan Utama,24,14.01,E4_CatBoost
+2026-05-28,MNU-01,Ayam Goreng Kampung,Makanan Utama,32,18.69,E4_CatBoost
+2026-05-29,MNU-01,Ayam Goreng Kampung,Makanan Utama,41,26.04,E4_CatBoost
+2026-05-30,MNU-01,Ayam Goreng Kampung,Makanan Utama,34,31.17,E4_CatBoost
+2026-05-24,MNU-02,Ayam Bakar Madu,Makanan Utama,38,29.67,E4_CatBoost
+2026-05-25,MNU-02,Ayam Bakar Madu,Makanan Utama,16,15.62,E4_CatBoost
+2026-05-26,MNU-02,Ayam Bakar Madu,Makanan Utama,17,17.69,E4_CatBoost
+2026-05-27,MNU-02,Ayam Bakar Madu,Makanan Utama,27,18.2,E4_CatBoost
+2026-05-28,MNU-02,Ayam Bakar Madu,Makanan Utama,24,17.65,E4_CatBoost
+2026-05-29,MNU-02,Ayam Bakar Madu,Makanan Utama,34,28.78,E4_CatBoost
+2026-05-30,MNU-02,Ayam Bakar Madu,Makanan Utama,39,34.66,E4_CatBoost
+2026-05-24,MNU-03,Nila Goreng Kremes,Makanan Utama,22,27.07,E4_CatBoost
+2026-05-25,MNU-03,Nila Goreng Kremes,Makanan Utama,12,10.12,E4_CatBoost
+2026-05-26,MNU-03,Nila Goreng Kremes,Makanan Utama,14,11.8,E4_CatBoost
+2026-05-27,MNU-03,Nila Goreng Kremes,Makanan Utama,16,12.89,E4_CatBoost
+2026-05-28,MNU-03,Nila Goreng Kremes,Makanan Utama,18,17.16,E4_CatBoost
+2026-05-29,MNU-03,Nila Goreng Kremes,Makanan Utama,25,23.63,E4_CatBoost
+2026-05-30,MNU-03,Nila Goreng Kremes,Makanan Utama,41,26.47,E4_CatBoost
+2026-05-24,MNU-04,Nila Bakar Kecap,Makanan Utama,29,22.97,E4_CatBoost
+2026-05-25,MNU-04,Nila Bakar Kecap,Makanan Utama,11,10.91,E4_CatBoost
+2026-05-26,MNU-04,Nila Bakar Kecap,Makanan Utama,10,12.07,E4_CatBoost
+2026-05-27,MNU-04,Nila Bakar Kecap,Makanan Utama,11,12.81,E4_CatBoost
+2026-05-28,MNU-04,Nila Bakar Kecap,Makanan Utama,18,15.76,E4_CatBoost
+2026-05-29,MNU-04,Nila Bakar Kecap,Makanan Utama,14,23.87,E4_CatBoost
+2026-05-30,MNU-04,Nila Bakar Kecap,Makanan Utama,36,23.92,E4_CatBoost
+2026-05-24,MNU-05,Lele Goreng Renyah,Makanan Utama,30,26.35,E4_CatBoost
+2026-05-25,MNU-05,Lele Goreng Renyah,Makanan Utama,10,11.67,E4_CatBoost
+2026-05-26,MNU-05,Lele Goreng Renyah,Makanan Utama,9,13.46,E4_CatBoost
+2026-05-27,MNU-05,Lele Goreng Renyah,Makanan Utama,17,14.73,E4_CatBoost
+2026-05-28,MNU-05,Lele Goreng Renyah,Makanan Utama,20,17.39,E4_CatBoost
+2026-05-29,MNU-05,Lele Goreng Renyah,Makanan Utama,29,26.14,E4_CatBoost
+2026-05-30,MNU-05,Lele Goreng Renyah,Makanan Utama,24,29.34,E4_CatBoost
+2026-05-24,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,17,14.84,E4_CatBoost
+2026-05-25,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,6,8.62,E4_CatBoost
+2026-05-26,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,5,9.6,E4_CatBoost
+2026-05-27,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,15,10.09,E4_CatBoost
+2026-05-28,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,12,11.64,E4_CatBoost
+2026-05-29,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,22,17.37,E4_CatBoost
+2026-05-30,MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,16,17.63,E4_CatBoost
+2026-05-24,MNU-07,Nasi Goreng Spesial,Makanan Utama,34,33.94,E4_CatBoost
+2026-05-25,MNU-07,Nasi Goreng Spesial,Makanan Utama,18,14.19,E4_CatBoost
+2026-05-26,MNU-07,Nasi Goreng Spesial,Makanan Utama,13,15.28,E4_CatBoost
+2026-05-27,MNU-07,Nasi Goreng Spesial,Makanan Utama,32,16.18,E4_CatBoost
+2026-05-28,MNU-07,Nasi Goreng Spesial,Makanan Utama,20,20.89,E4_CatBoost
+2026-05-29,MNU-07,Nasi Goreng Spesial,Makanan Utama,43,28.57,E4_CatBoost
+2026-05-30,MNU-07,Nasi Goreng Spesial,Makanan Utama,45,33.86,E4_CatBoost
+2026-05-24,MNU-08,Mie Goreng Jawa,Makanan Utama,25,21.91,E4_CatBoost
+2026-05-25,MNU-08,Mie Goreng Jawa,Makanan Utama,6,10.03,E4_CatBoost
+2026-05-26,MNU-08,Mie Goreng Jawa,Makanan Utama,16,11.65,E4_CatBoost
+2026-05-27,MNU-08,Mie Goreng Jawa,Makanan Utama,22,12.85,E4_CatBoost
+2026-05-28,MNU-08,Mie Goreng Jawa,Makanan Utama,24,14.16,E4_CatBoost
+2026-05-29,MNU-08,Mie Goreng Jawa,Makanan Utama,20,22.41,E4_CatBoost
+2026-05-30,MNU-08,Mie Goreng Jawa,Makanan Utama,23,24.38,E4_CatBoost
+2026-05-24,MNU-09,Capcay Kuah Seafood,Sayuran,13,18.05,E4_CatBoost
+2026-05-25,MNU-09,Capcay Kuah Seafood,Sayuran,8,8.71,E4_CatBoost
+2026-05-26,MNU-09,Capcay Kuah Seafood,Sayuran,17,9.14,E4_CatBoost
+2026-05-27,MNU-09,Capcay Kuah Seafood,Sayuran,13,10.34,E4_CatBoost
+2026-05-28,MNU-09,Capcay Kuah Seafood,Sayuran,15,12.92,E4_CatBoost
+2026-05-29,MNU-09,Capcay Kuah Seafood,Sayuran,15,20.85,E4_CatBoost
+2026-05-30,MNU-09,Capcay Kuah Seafood,Sayuran,12,21.31,E4_CatBoost
+2026-05-24,MNU-10,Cah Kangkung Terasi,Sayuran,28,26.63,E4_CatBoost
+2026-05-25,MNU-10,Cah Kangkung Terasi,Sayuran,14,12.4,E4_CatBoost
+2026-05-26,MNU-10,Cah Kangkung Terasi,Sayuran,19,13.64,E4_CatBoost
+2026-05-27,MNU-10,Cah Kangkung Terasi,Sayuran,22,14.9,E4_CatBoost
+2026-05-28,MNU-10,Cah Kangkung Terasi,Sayuran,24,15.82,E4_CatBoost
+2026-05-29,MNU-10,Cah Kangkung Terasi,Sayuran,26,25.55,E4_CatBoost
+2026-05-30,MNU-10,Cah Kangkung Terasi,Sayuran,43,31.94,E4_CatBoost
+2026-05-24,MNU-11,Sayur Asem Kampung,Sayuran,23,18.9,E4_CatBoost
+2026-05-25,MNU-11,Sayur Asem Kampung,Sayuran,15,9.82,E4_CatBoost
+2026-05-26,MNU-11,Sayur Asem Kampung,Sayuran,7,10.91,E4_CatBoost
+2026-05-27,MNU-11,Sayur Asem Kampung,Sayuran,7,11.71,E4_CatBoost
+2026-05-28,MNU-11,Sayur Asem Kampung,Sayuran,13,14.79,E4_CatBoost
+2026-05-29,MNU-11,Sayur Asem Kampung,Sayuran,17,21.64,E4_CatBoost
+2026-05-30,MNU-11,Sayur Asem Kampung,Sayuran,31,21.78,E4_CatBoost
+2026-05-24,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,34,35.75,E4_CatBoost
+2026-05-25,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,25,15.42,E4_CatBoost
+2026-05-26,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,15,14.08,E4_CatBoost
+2026-05-27,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,22,17.16,E4_CatBoost
+2026-05-28,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,31,20.23,E4_CatBoost
+2026-05-29,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,50,29.68,E4_CatBoost
+2026-05-30,MNU-12,Tahu Tempe Penyet,Lauk Pendamping,54,35.53,E4_CatBoost
+2026-05-24,MNU-13,Mendoan Hangat,Camilan,34,25.91,E4_CatBoost
+2026-05-25,MNU-13,Mendoan Hangat,Camilan,17,13.38,E4_CatBoost
+2026-05-26,MNU-13,Mendoan Hangat,Camilan,12,13.77,E4_CatBoost
+2026-05-27,MNU-13,Mendoan Hangat,Camilan,25,14.31,E4_CatBoost
+2026-05-28,MNU-13,Mendoan Hangat,Camilan,26,17.64,E4_CatBoost
+2026-05-29,MNU-13,Mendoan Hangat,Camilan,34,24.49,E4_CatBoost
+2026-05-30,MNU-13,Mendoan Hangat,Camilan,40,32.13,E4_CatBoost
+2026-05-24,MNU-14,Bakwan Jagung,Camilan,19,18.02,E4_CatBoost
+2026-05-25,MNU-14,Bakwan Jagung,Camilan,13,9.61,E4_CatBoost
+2026-05-26,MNU-14,Bakwan Jagung,Camilan,8,10.49,E4_CatBoost
+2026-05-27,MNU-14,Bakwan Jagung,Camilan,13,10.97,E4_CatBoost
+2026-05-28,MNU-14,Bakwan Jagung,Camilan,11,13.73,E4_CatBoost
+2026-05-29,MNU-14,Bakwan Jagung,Camilan,26,20.16,E4_CatBoost
+2026-05-30,MNU-14,Bakwan Jagung,Camilan,19,23.87,E4_CatBoost
+2026-05-24,MNU-15,Pisang Goreng Keju,Camilan,16,19.15,E4_CatBoost
+2026-05-25,MNU-15,Pisang Goreng Keju,Camilan,13,9.87,E4_CatBoost
+2026-05-26,MNU-15,Pisang Goreng Keju,Camilan,13,10.51,E4_CatBoost
+2026-05-27,MNU-15,Pisang Goreng Keju,Camilan,4,11.48,E4_CatBoost
+2026-05-28,MNU-15,Pisang Goreng Keju,Camilan,18,13.62,E4_CatBoost
+2026-05-29,MNU-15,Pisang Goreng Keju,Camilan,14,19.74,E4_CatBoost
+2026-05-30,MNU-15,Pisang Goreng Keju,Camilan,15,19.99,E4_CatBoost
+2026-05-24,MNU-16,Sambal Terasi Dadak,Pelengkap,44,40.17,E4_CatBoost
+2026-05-25,MNU-16,Sambal Terasi Dadak,Pelengkap,28,20.11,E4_CatBoost
+2026-05-26,MNU-16,Sambal Terasi Dadak,Pelengkap,25,18.65,E4_CatBoost
+2026-05-27,MNU-16,Sambal Terasi Dadak,Pelengkap,28,20.61,E4_CatBoost
+2026-05-28,MNU-16,Sambal Terasi Dadak,Pelengkap,34,23.72,E4_CatBoost
+2026-05-29,MNU-16,Sambal Terasi Dadak,Pelengkap,40,34.1,E4_CatBoost
+2026-05-30,MNU-16,Sambal Terasi Dadak,Pelengkap,53,40.99,E4_CatBoost
+2026-05-24,MNU-17,Sambal Ijo Pedas,Pelengkap,29,29.97,E4_CatBoost
+2026-05-25,MNU-17,Sambal Ijo Pedas,Pelengkap,17,14.39,E4_CatBoost
+2026-05-26,MNU-17,Sambal Ijo Pedas,Pelengkap,18,17.87,E4_CatBoost
+2026-05-27,MNU-17,Sambal Ijo Pedas,Pelengkap,26,18.83,E4_CatBoost
+2026-05-28,MNU-17,Sambal Ijo Pedas,Pelengkap,19,19.03,E4_CatBoost
+2026-05-29,MNU-17,Sambal Ijo Pedas,Pelengkap,46,30.45,E4_CatBoost
+2026-05-30,MNU-17,Sambal Ijo Pedas,Pelengkap,38,38.42,E4_CatBoost
+2026-05-24,MNU-18,Nasi Putih Pulen,Pelengkap,65,67.42,E4_CatBoost
+2026-05-25,MNU-18,Nasi Putih Pulen,Pelengkap,36,28.75,E4_CatBoost
+2026-05-26,MNU-18,Nasi Putih Pulen,Pelengkap,41,23.89,E4_CatBoost
+2026-05-27,MNU-18,Nasi Putih Pulen,Pelengkap,48,24.51,E4_CatBoost
+2026-05-28,MNU-18,Nasi Putih Pulen,Pelengkap,52,33.4,E4_CatBoost
+2026-05-29,MNU-18,Nasi Putih Pulen,Pelengkap,86,53.63,E4_CatBoost
+2026-05-30,MNU-18,Nasi Putih Pulen,Pelengkap,90,82.65,E4_CatBoost
+2026-05-24,MNU-19,Es Teh Manis,Minuman,92,78.26,E4_CatBoost
+2026-05-25,MNU-19,Es Teh Manis,Minuman,45,25.83,E4_CatBoost
+2026-05-26,MNU-19,Es Teh Manis,Minuman,47,22.62,E4_CatBoost
+2026-05-27,MNU-19,Es Teh Manis,Minuman,38,24.92,E4_CatBoost
+2026-05-28,MNU-19,Es Teh Manis,Minuman,67,32.14,E4_CatBoost
+2026-05-29,MNU-19,Es Teh Manis,Minuman,64,53.53,E4_CatBoost
+2026-05-30,MNU-19,Es Teh Manis,Minuman,88,69.17,E4_CatBoost
+2026-05-24,MNU-20,Teh Hangat,Minuman,30,34.17,E4_CatBoost
+2026-05-25,MNU-20,Teh Hangat,Minuman,22,16.0,E4_CatBoost
+2026-05-26,MNU-20,Teh Hangat,Minuman,12,17.75,E4_CatBoost
+2026-05-27,MNU-20,Teh Hangat,Minuman,13,20.36,E4_CatBoost
+2026-05-28,MNU-20,Teh Hangat,Minuman,15,22.93,E4_CatBoost
+2026-05-29,MNU-20,Teh Hangat,Minuman,32,29.41,E4_CatBoost
+2026-05-30,MNU-20,Teh Hangat,Minuman,39,29.96,E4_CatBoost
+2026-05-24,MNU-21,Es Jeruk Peras,Minuman,37,36.69,E4_CatBoost
+2026-05-25,MNU-21,Es Jeruk Peras,Minuman,21,18.69,E4_CatBoost
+2026-05-26,MNU-21,Es Jeruk Peras,Minuman,23,15.32,E4_CatBoost
+2026-05-27,MNU-21,Es Jeruk Peras,Minuman,26,16.94,E4_CatBoost
+2026-05-28,MNU-21,Es Jeruk Peras,Minuman,36,18.22,E4_CatBoost
+2026-05-29,MNU-21,Es Jeruk Peras,Minuman,53,31.16,E4_CatBoost
+2026-05-30,MNU-21,Es Jeruk Peras,Minuman,50,42.01,E4_CatBoost
+2026-05-24,MNU-22,Jeruk Hangat,Minuman,23,23.08,E4_CatBoost
+2026-05-25,MNU-22,Jeruk Hangat,Minuman,20,10.58,E4_CatBoost
+2026-05-26,MNU-22,Jeruk Hangat,Minuman,6,12.46,E4_CatBoost
+2026-05-27,MNU-22,Jeruk Hangat,Minuman,11,13.59,E4_CatBoost
+2026-05-28,MNU-22,Jeruk Hangat,Minuman,18,15.91,E4_CatBoost
+2026-05-29,MNU-22,Jeruk Hangat,Minuman,15,23.55,E4_CatBoost
+2026-05-30,MNU-22,Jeruk Hangat,Minuman,20,26.47,E4_CatBoost
+2026-05-24,MNU-23,Jus Alpukat,Minuman,22,19.46,E4_CatBoost
+2026-05-25,MNU-23,Jus Alpukat,Minuman,16,8.84,E4_CatBoost
+2026-05-26,MNU-23,Jus Alpukat,Minuman,11,10.48,E4_CatBoost
+2026-05-27,MNU-23,Jus Alpukat,Minuman,18,10.96,E4_CatBoost
+2026-05-28,MNU-23,Jus Alpukat,Minuman,21,13.86,E4_CatBoost
+2026-05-29,MNU-23,Jus Alpukat,Minuman,20,18.91,E4_CatBoost
+2026-05-30,MNU-23,Jus Alpukat,Minuman,32,21.78,E4_CatBoost
+2026-05-24,MNU-24,Jus Mangga,Minuman,13,17.38,E4_CatBoost
+2026-05-25,MNU-24,Jus Mangga,Minuman,16,8.69,E4_CatBoost
+2026-05-26,MNU-24,Jus Mangga,Minuman,13,9.54,E4_CatBoost
+2026-05-27,MNU-24,Jus Mangga,Minuman,11,10.09,E4_CatBoost
+2026-05-28,MNU-24,Jus Mangga,Minuman,24,11.27,E4_CatBoost
+2026-05-29,MNU-24,Jus Mangga,Minuman,18,18.69,E4_CatBoost
+2026-05-30,MNU-24,Jus Mangga,Minuman,18,19.77,E4_CatBoost
+2026-05-24,MNU-25,Jus Jambu Merah,Minuman,12,17.71,E4_CatBoost
+2026-05-25,MNU-25,Jus Jambu Merah,Minuman,16,8.68,E4_CatBoost
+2026-05-26,MNU-25,Jus Jambu Merah,Minuman,9,9.54,E4_CatBoost
+2026-05-27,MNU-25,Jus Jambu Merah,Minuman,14,10.06,E4_CatBoost
+2026-05-28,MNU-25,Jus Jambu Merah,Minuman,14,12.68,E4_CatBoost
+2026-05-29,MNU-25,Jus Jambu Merah,Minuman,25,18.3,E4_CatBoost
+2026-05-30,MNU-25,Jus Jambu Merah,Minuman,27,21.82,E4_CatBoost
+2026-05-24,MNU-26,Es Buah Segar,Minuman,23,21.19,E4_CatBoost
+2026-05-25,MNU-26,Es Buah Segar,Minuman,10,8.94,E4_CatBoost
+2026-05-26,MNU-26,Es Buah Segar,Minuman,10,10.1,E4_CatBoost
+2026-05-27,MNU-26,Es Buah Segar,Minuman,11,10.67,E4_CatBoost
+2026-05-28,MNU-26,Es Buah Segar,Minuman,18,13.2,E4_CatBoost
+2026-05-29,MNU-26,Es Buah Segar,Minuman,18,19.66,E4_CatBoost
+2026-05-30,MNU-26,Es Buah Segar,Minuman,30,20.37,E4_CatBoost
+2026-05-24,MNU-27,Kopi Tubruk,Minuman,10,15.72,E4_CatBoost
+2026-05-25,MNU-27,Kopi Tubruk,Minuman,15,7.97,E4_CatBoost
+2026-05-26,MNU-27,Kopi Tubruk,Minuman,7,8.64,E4_CatBoost
+2026-05-27,MNU-27,Kopi Tubruk,Minuman,12,9.42,E4_CatBoost
+2026-05-28,MNU-27,Kopi Tubruk,Minuman,10,11.29,E4_CatBoost
+2026-05-29,MNU-27,Kopi Tubruk,Minuman,9,17.9,E4_CatBoost
+2026-05-30,MNU-27,Kopi Tubruk,Minuman,17,17.91,E4_CatBoost
+2026-05-24,MNU-28,Kopi Susu Gula Aren,Minuman,27,26.0,E4_CatBoost
+2026-05-25,MNU-28,Kopi Susu Gula Aren,Minuman,18,10.56,E4_CatBoost
+2026-05-26,MNU-28,Kopi Susu Gula Aren,Minuman,18,11.86,E4_CatBoost
+2026-05-27,MNU-28,Kopi Susu Gula Aren,Minuman,12,12.45,E4_CatBoost
+2026-05-28,MNU-28,Kopi Susu Gula Aren,Minuman,17,14.57,E4_CatBoost
+2026-05-29,MNU-28,Kopi Susu Gula Aren,Minuman,26,23.9,E4_CatBoost
+2026-05-30,MNU-28,Kopi Susu Gula Aren,Minuman,39,24.73,E4_CatBoost
+2026-05-24,MNU-29,Wedang Jahe,Minuman,14,14.26,E4_CatBoost
+2026-05-25,MNU-29,Wedang Jahe,Minuman,13,7.34,E4_CatBoost
+2026-05-26,MNU-29,Wedang Jahe,Minuman,6,9.03,E4_CatBoost
+2026-05-27,MNU-29,Wedang Jahe,Minuman,12,9.62,E4_CatBoost
+2026-05-28,MNU-29,Wedang Jahe,Minuman,6,11.55,E4_CatBoost
+2026-05-29,MNU-29,Wedang Jahe,Minuman,18,16.5,E4_CatBoost
+2026-05-30,MNU-29,Wedang Jahe,Minuman,14,17.49,E4_CatBoost
+2026-05-24,MNU-30,Air Mineral Botol,Minuman,37,38.48,E4_CatBoost
+2026-05-25,MNU-30,Air Mineral Botol,Minuman,12,16.03,E4_CatBoost
+2026-05-26,MNU-30,Air Mineral Botol,Minuman,28,17.67,E4_CatBoost
+2026-05-27,MNU-30,Air Mineral Botol,Minuman,24,18.28,E4_CatBoost
+2026-05-28,MNU-30,Air Mineral Botol,Minuman,33,19.52,E4_CatBoost
+2026-05-29,MNU-30,Air Mineral Botol,Minuman,47,31.68,E4_CatBoost
+2026-05-30,MNU-30,Air Mineral Botol,Minuman,57,38.37,E4_CatBoost

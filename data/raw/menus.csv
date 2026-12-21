@@ -1,0 +1,31 @@
+menu_id,menu_name,category,price,hpp,base_daily_qty,menu_id_num
+MNU-01,Ayam Goreng Kampung,Makanan Utama,32000,19000,26,1
+MNU-02,Ayam Bakar Madu,Makanan Utama,35000,20500,21,2
+MNU-03,Nila Goreng Kremes,Makanan Utama,34000,20000,19,3
+MNU-04,Nila Bakar Kecap,Makanan Utama,36000,21000,15,4
+MNU-05,Lele Goreng Renyah,Makanan Utama,24000,13000,17,5
+MNU-06,Bebek Goreng Sambal Ijo,Makanan Utama,45000,27500,11,6
+MNU-07,Nasi Goreng Spesial,Makanan Utama,26000,13500,24,7
+MNU-08,Mie Goreng Jawa,Makanan Utama,24000,12500,16,8
+MNU-09,Capcay Kuah Seafood,Sayuran,28000,15500,12,9
+MNU-10,Cah Kangkung Terasi,Sayuran,18000,8000,20,10
+MNU-11,Sayur Asem Kampung,Sayuran,16000,7500,14,11
+MNU-12,Tahu Tempe Penyet,Lauk Pendamping,15000,7000,25,12
+MNU-13,Mendoan Hangat,Camilan,16000,7200,22,13
+MNU-14,Bakwan Jagung,Camilan,15000,6500,13,14
+MNU-15,Pisang Goreng Keju,Camilan,18000,8500,12,15
+MNU-16,Sambal Terasi Dadak,Pelengkap,6000,2500,28,16
+MNU-17,Sambal Ijo Pedas,Pelengkap,6000,2600,20,17
+MNU-18,Nasi Putih Pulen,Pelengkap,7000,2800,58,18
+MNU-19,Es Teh Manis,Minuman,7000,2200,48,19
+MNU-20,Teh Hangat,Minuman,6000,2000,21,20
+MNU-21,Es Jeruk Peras,Minuman,12000,5000,29,21
+MNU-22,Jeruk Hangat,Minuman,11000,4800,13,22
+MNU-23,Jus Alpukat,Minuman,18000,8500,15,23
+MNU-24,Jus Mangga,Minuman,17000,8000,14,24
+MNU-25,Jus Jambu Merah,Minuman,16000,7500,12,25
+MNU-26,Es Buah Segar,Minuman,18000,8800,16,26
+MNU-27,Kopi Tubruk,Minuman,10000,3800,11,27
+MNU-28,Kopi Susu Gula Aren,Minuman,18000,7800,18,28
+MNU-29,Wedang Jahe,Minuman,12000,4500,9,29
+MNU-30,Air Mineral Botol,Minuman,6000,2600,26,30
